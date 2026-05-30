@@ -32,9 +32,14 @@ Ver `SETUP-LOCAL.md` para más detalle.
 ## Despliegue en Vercel (frontend)
 
 1. Importa el repo [github.com/eikos4/UrbanDesk](https://github.com/eikos4/UrbanDesk) en Vercel.
-2. Vercel detectará `vercel.json` (carpeta `frontend`, build y SPA).
-3. La **API y PostgreSQL** deben estar en otro servicio (Railway, Render, VPS, Neon, etc.).
-4. Configura en Vercel un rewrite o variable para apuntar `/api` a tu backend en producción cuando lo tengas.
+2. En **Project Settings → General → Root Directory** pon: `frontend`
+3. Deja **Install Command** y **Build Command** en automático (no uses `npm install --prefix frontend`).
+4. Vercel usará `frontend/vercel.json` (solo rewrites SPA; detecta Vite solo).
+5. La **API y PostgreSQL** deben estar en otro servicio (Railway, Render, VPS, Neon, etc.).
+
+Si el build falla con ruta `frontend/frontend/package.json`, es porque Root Directory ya es `frontend` y además hay `--prefix frontend` en el panel: quita ese override.
+
+**Alternativa (raíz del repo):** Root Directory vacío y usa el `vercel.json` de la raíz del repositorio.
 
 ## Cuentas demo
 
