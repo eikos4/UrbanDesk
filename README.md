@@ -37,9 +37,11 @@ Ver `SETUP-LOCAL.md` para más detalle.
 4. Vercel usará `frontend/vercel.json` (solo rewrites SPA; detecta Vite solo).
 5. La **API y PostgreSQL** deben estar en otro servicio (Railway, Render, VPS, Neon, etc.).
 
-Si el build falla con ruta `frontend/frontend/package.json`, es porque Root Directory ya es `frontend` y además hay `--prefix frontend` en el panel: quita ese override.
+Si el build falla con ruta `frontend/frontend/package.json`:
 
-**Alternativa (raíz del repo):** Root Directory vacío y usa el `vercel.json` de la raíz del repositorio.
+- Confirma que el deploy usa el **último commit** de `main` (no uno anterior con `vercel.json` en la raíz).
+- En **Settings → Build & Development**, borra cualquier **Install Command** personalizado (`npm install --prefix frontend` está mal si Root Directory es `frontend`).
+- Pulsa **Redeploy** sin caché si hace falta.
 
 ## Cuentas demo
 
