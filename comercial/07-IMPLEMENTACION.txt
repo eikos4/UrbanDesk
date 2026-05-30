@@ -1,0 +1,58 @@
+================================================================================
+URBANDESK - IMPLEMENTACION Y ONBOARDING
+================================================================================
+
+FASES DE DESPLIEGUE
+-------------------
+
+  FASE              ACTIVIDAD                              PLAZO ORIENTATIVO
+  ----              ---------                              -----------------
+
+  1. Diagnostico    Unidades, modulos, integraciones       1 reunion
+  2. Alta           Edificio, plan, modulos, admin         1 dia
+                    inicial en plataforma
+  3. Carga inicial  Unidades, residentes, documentos,      3-5 dias
+                    espacios comunes
+  4. Capacitacion   Admin + conserjeria (dashboard y       2 sesiones
+                    recepcion)
+  5. Lanzamiento    Invitacion residentes, demo Mi hogar Semana 2
+                    residentes
+  6. Go-live        Soporte de acompanamiento              30 dias
+
+
+DEMO Y PRUEBA
+-------------
+
+  Entorno de demostracion disponible con cuentas de ejemplo:
+
+    Rol plataforma:  super@URBANDESK.cl
+    Rol edificio:    admin@edificio.cl
+    Rol residente:   residente@domo.cl
+
+  Contrasena demo habitual: demo123
+  (Solo para entornos de prueba; no usar en produccion.)
+
+
+CAPACITACION RECOMENDADA
+------------------------
+
+  Sesion 1 (90 min) - Administracion
+    - Dashboard y metricas
+    - Residentes y unidades
+    - Gastos comunes y reservas
+    - Documentos y comunidad
+
+  Sesion 2 (60 min) - Conserjeria
+    - Vista recepcion
+    - Visitas y encargos
+    - Bitacora de seguridad
+
+
+SOPORTE POST-LANZAMIENTO
+------------------------
+
+  - Canal: contacto@URBANDESK.cl
+  - Plan Smart: soporte estandar segun contrato
+  - Plan Enterprise: soporte prioritario 24/7
+
+================================================================================

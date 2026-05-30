@@ -1,0 +1,76 @@
+================================================================================
+URBANDESK - ARQUITECTURA TECNICA
+================================================================================
+
+FICHA PARA TI, COMITE TECNICO O ADMINISTRADORA
+----------------------------------------------
+
+
+DIAGRAMA LOGICO
+---------------
+
+  +-----------------+     HTTPS / API REST      +------------------+
+  |  Web App        | <-----------------------> |  API URBANDESK    |
+  |  React + Vite   |      JWT Bearer           |  Node.js +       |
+  |  (responsive)   |                           |  Express         |
+  +-----------------+                           +--------+---------+
+                                                         |
+                                                +--------v---------+
+                                                |  PostgreSQL      |
+                                                |  Multi-tenant    |
+                                                |  (por edificio)  |
+                                                +------------------+
+
+
+STACK TECNOLOGICO
+-----------------
+
+  Componente          Tecnologia
+  ----------          ----------
+  Frontend            React, TypeScript, Vite, interfaz responsive
+  Backend             Node.js, Express, TypeScript
+  Base de datos       PostgreSQL (esquema multi-tenant por building_id)
+  Autenticacion       JWT, contrasenas con hash (bcrypt)
+  API                 REST bajo /api/* ; health check publico
+  Version API actual  0.9.0
+
+
+MODULOS API DISPONIBLES
+-----------------------
+
+  auth, platform, dashboard, residents, administration, security,
+  marketplace, automation, community, reception, resident, units
+
+
+PRINCIPIOS DE DISENO
+--------------------
+
+  MULTI-TENANT
+    Cada edificio es un inquilino logico: unidades, usuarios, modulos y datos
+    propios.
+
+  MODULAR
+    Nuevas capacidades se agregan como modulos sin afectar al resto del sistema.
+
+  ESCALABLE
+    Misma plataforma para un condominio o para una cartera de edificios.
+
+  DESPLIEGUE FLEXIBLE
+    Desarrollo local, Docker o infraestructura cloud del cliente.
+
+
+INTEGRACIONES
+-------------
+
+  HOY (v0.9)
+    - Operacion web completa de todos los modulos descritos
+    - API REST documentada por modulo (sprints de producto)
+
+  ENTERPRISE / ROADMAP
+    - API abierta para integraciones propias
+    - IoT: Wi-Fi, Zigbee, Matter, Bluetooth
+    - Notificaciones push
+    - Rol dedicado "reception" para conserjes sin acceso financiero
+    - Integraciones biometricas y alertas avanzadas (segun contrato)
+
+================================================================================

@@ -1,0 +1,246 @@
+.hero-glow-pulse {
+  animation: heroGlowPulse 4s ease-in-out infinite;
+}
+
+.hero-ring-spin,
+.hero-dome-line {
+  animation: heroSpin 18s linear infinite;
+}
+
+.hero-ring-spin-reverse,
+.hero-dome-line-slow {
+  animation: heroSpinReverse 24s linear infinite;
+}
+
+.hero-network-line,
+.hero-data-flow {
+  stroke-dasharray: 14 18;
+  animation: heroDash 2.8s linear infinite;
+}
+
+.hero-network-line-slow,
+.hero-data-flow-slow {
+  stroke-dasharray: 12 20;
+  animation: heroDash 4s linear infinite;
+}
+
+.hero-building {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: heroBuildingRise 0.9s ease both;
+}
+
+.hero-window {
+  animation: heroWindowBlink 2.6s ease-in-out infinite;
+}
+
+.hero-pulse-node {
+  animation: heroPulseNode 2.4s ease-in-out infinite;
+}
+
+.hero-pulse-dot {
+  animation: heroPulseDot 2s ease-in-out infinite;
+}
+
+.hero-hub-pulse,
+.hero-hub-ring {
+  animation: heroHubPulse 2.8s ease-in-out infinite;
+}
+
+.hero-stat-card {
+  animation: heroFloatIn 0.8s ease both, heroFloat 5s ease-in-out infinite;
+}
+
+.hero-stat-icon {
+  animation: heroIconPulse 2.8s ease-in-out infinite;
+}
+
+.hero-data-packet {
+  animation: heroPacket 3s ease-in-out infinite;
+}
+
+.hero-float-particle {
+  animation: heroParticle 4s ease-in-out infinite;
+}
+
+.hero-stat-value {
+  animation: heroValueShine 4s ease-in-out infinite;
+}
+
+@keyframes heroGlowPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes heroSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes heroDash {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+@keyframes heroBuildingRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scaleY(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes heroWindowBlink {
+  0%,
+  100% {
+    opacity: 0.14;
+  }
+
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes heroPulseNode {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.34;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes heroPulseDot {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes heroHubPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes heroFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes heroIconPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes heroPacket {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px) scale(0.8);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(28px) scale(1);
+  }
+}
+
+@keyframes heroParticle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-16px) scale(1.4);
+  }
+}
+
+@keyframes heroValueShine {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.9;
+    text-shadow: 0 0 20px rgba(27, 27, 255, 0.2);
+  }
+}

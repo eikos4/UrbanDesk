@@ -1,0 +1,53 @@
+================================================================================
+URBANDESK - SEGURIDAD Y CUMPLIMIENTO
+================================================================================
+
+CONTROL DE ACCESO
+-----------------
+
+  - Autenticacion por rol: platform | building | resident
+  - Rutas API protegidas por middleware JWT
+  - Login: POST /api/auth/login
+  - Sesion: GET /api/auth/me con Bearer token
+
+AISLAMIENTO DE DATOS
+--------------------
+
+  - Cada consulta de dashboard y modulos filtra por building_id del token
+  - Un edificio no puede ver datos de otro
+  - Usuarios residentes vinculados a unidad dentro de su edificio
+
+PROTECCION DE CREDENCIALES
+--------------------------
+
+  - Contrasenas almacenadas con hash (bcrypt), no en texto plano
+  - JWT_SECRET configurable por entorno
+  - Recomendacion produccion: secretos fuertes y rotacion periodica
+
+TRAZABILIDAD OPERATIVA
+----------------------
+
+  - Bitacora de seguridad: visitas, accesos, incidentes, rondas
+  - Registro de estados de visitas (esperada, ingreso, salida, denegada)
+  - Historial de encargos y notificaciones a residentes
+
+RECOMENDACIONES EN PRODUCCION
+-----------------------------
+
+  - HTTPS obligatorio en frontend y API
+  - Variables de entorno para DATABASE_URL y JWT_SECRET
+  - Backups automaticos de PostgreSQL
+  - Politica de retencion de datos acordada con el edificio
+  - Acceso admin limitado a personal autorizado del comite o administradora
+
+DATOS PERSONALES (CHILE)
+------------------------
+
+  Para tratamiento de datos personales (Ley 19.628 y normativa vigente), se
+  recomienda:
+
+  - Anexo de encargo de tratamiento entre edificio y URBANDESK
+  - Politica de privacidad visible para residentes
+  - Definicion de responsable de datos en el edificio
+
+================================================================================

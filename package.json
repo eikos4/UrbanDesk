@@ -1,0 +1,10 @@
+{
+  "name": "URBANDESK",
+  "private": true,
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "db:setup-local": "npm run db:setup-local --prefix backend",
+    "db:init": "npm run db:init --prefix backend"
+  }
+}

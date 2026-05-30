@@ -1,0 +1,159 @@
+URBANDESK - GUIA DE GUIONES PARA YOUTUBE
+Videos por perfil: Admin, Recepción y Residente
+
+Objetivo general
+- Mostrar cómo UrbanDesk resuelve tareas reales del edificio.
+- Hablar en lenguaje simple, con foco en tiempo ahorrado, control y experiencia.
+- Cerrar cada video con una llamada a demo o contacto.
+
+Formato recomendado por video
+- Duración: 2 a 4 minutos.
+- Estructura: Problema real -> Demo en pantalla -> Beneficio concreto -> Cierre.
+- Tono: claro, cercano, profesional.
+
+============================================================
+VIDEO 1 - PERFIL ADMIN (ADMINISTRACION)
+============================================================
+
+Titulo sugerido
+"UrbanDesk para administradores: control total de tu comunidad"
+
+Miniatura sugerida
+"Menos caos, mas control" + captura de dashboard administrativo.
+
+Guion sugerido (hablado)
+
+[0:00 - 0:15] Hook
+"Si hoy administras tu edificio entre planillas, WhatsApp y llamadas, este video te muestra cómo centralizar todo en UrbanDesk."
+
+[0:15 - 0:35] Presentación breve
+"Soy [tu nombre] y te mostraré el perfil Admin de UrbanDesk: residentes, gastos comunes, seguridad y operación diaria en un solo panel."
+
+[0:35 - 1:20] Qué mostrar en pantalla
+- Ingreso con cuenta admin@edificio.cl.
+- Vista general del panel administrativo.
+- Módulos principales: administración, comunidad, seguridad, reservas.
+
+Texto recomendado
+"Desde aquí el administrador ve el estado operativo del edificio en tiempo real. No necesitas abrir cinco sistemas distintos."
+
+[1:20 - 2:10] Casos de uso clave
+- Gestión de residentes y datos del edificio.
+- Seguimiento de gastos comunes y estado administrativo.
+- Comunicación oficial a la comunidad.
+- Supervisión de incidentes y solicitudes.
+
+Texto recomendado
+"El valor real está en la trazabilidad: cada gestión queda registrada y el comité puede trabajar con datos, no con suposiciones."
+
+[2:10 - 2:40] Beneficio de negocio
+"Con UrbanDesk, el equipo administrativo reduce tareas manuales, mejora tiempos de respuesta y entrega una experiencia más moderna al residente."
+
+[2:40 - 3:00] Cierre / CTA
+"Si quieres ver esto aplicado a tu comunidad, agenda una demo de UrbanDesk. Te mostramos un flujo real con tu operación."
+
+============================================================
+VIDEO 2 - PERFIL RECEPCION (CONSERJERIA)
+============================================================
+
+Titulo sugerido
+"UrbanDesk para conserjería: visitas, encargos y accesos en tiempo real"
+
+Miniatura sugerida
+"Recepción sin papel" + captura del centro de comando.
+
+Guion sugerido (hablado)
+
+[0:00 - 0:15] Hook
+"La recepción es el corazón operativo del edificio. Si se traba recepción, se traba todo."
+
+[0:15 - 0:35] Contexto
+"En este video te muestro el perfil Recepción de UrbanDesk, diseñado para conserjería: visitas, paquetería, accesos y alertas."
+
+[0:35 - 1:20] Qué mostrar en pantalla
+- Ingreso con recepcion@edificio.cl.
+- Panel de recepción (centro de comando).
+- Secciones de visitas, encargos y control de acceso.
+
+Texto recomendado
+"La idea es simple: todo lo crítico de conserjería queda en una sola vista, con estados claros y acción rápida."
+
+[1:20 - 2:00] Casos de uso clave
+- Registro y validación de visitas.
+- Recepción y entrega de paquetes.
+- Control de accesos y eventos.
+- Seguimiento de alertas operativas.
+
+Texto recomendado
+"Esto reduce errores de registro, mejora seguridad y evita depender de cuadernos o mensajes sueltos."
+
+[2:00 - 2:30] Beneficio operativo
+"Conserjería trabaja con menos fricción, respuestas más rápidas y mejor coordinación con administración y residentes."
+
+[2:30 - 2:50] Cierre / CTA
+"Si quieres digitalizar la operación de tu recepción, te mostramos un piloto de UrbanDesk en una reunión corta."
+
+============================================================
+VIDEO 3 - PERFIL RESIDENTE
+============================================================
+
+Titulo sugerido
+"UrbanDesk para residentes: pagos, reservas y avisos desde un solo lugar"
+
+Miniatura sugerida
+"Tu edificio en tu bolsillo" + vista del portal residente.
+
+Guion sugerido (hablado)
+
+[0:00 - 0:15] Hook
+"¿Cuántos problemas diarios del edificio podrían resolverse sin llamadas y sin filas?"
+
+[0:15 - 0:35] Contexto
+"Este es el perfil Residente de UrbanDesk: una experiencia simple para pagos, reservas, avisos y comunicación."
+
+[0:35 - 1:20] Qué mostrar en pantalla
+- Ingreso con residente@domo.cl (o cuenta demo residente).
+- Vista principal del residente.
+- Secciones de pagos, reservas, encargos, visitas y avisos.
+
+Texto recomendado
+"El residente tiene autoservicio 24/7: puede resolver gestiones habituales sin depender de horarios de oficina."
+
+[1:20 - 2:00] Casos de uso clave
+- Ver estado de pagos.
+- Reservar espacios comunes.
+- Revisar avisos de la comunidad.
+- Gestionar visitas y encargos.
+
+Texto recomendado
+"La experiencia mejora porque todo está ordenado, visible y con trazabilidad para ambas partes."
+
+[2:00 - 2:30] Beneficio para la comunidad
+"Cuando el residente tiene más autonomía, disminuyen fricciones y mejora la convivencia en todo el edificio."
+
+[2:30 - 2:50] Cierre / CTA
+"Si quieres que tu comunidad viva esta experiencia, solicita una demo de UrbanDesk."
+
+============================================================
+CIERRE GENERAL PARA LOS 3 VIDEOS (opcional)
+============================================================
+
+Texto corto de cierre
+"UrbanDesk conecta administración, recepción y residentes en un ecosistema digital único para comunidades inteligentes."
+
+CTA final sugerido
+"Agenda una demo y revisemos juntos cómo adaptar UrbanDesk a tu edificio o cartera de comunidades."
+
+============================================================
+CHECKLIST RAPIDO ANTES DE GRABAR
+============================================================
+
+- Tener sesión iniciada con la cuenta correcta según perfil.
+- Mostrar 3 a 4 acciones reales por video (no solo pantallas estáticas).
+- Mantener cada beneficio ligado a un problema real del edificio.
+- Terminar con CTA claro: demo, contacto o siguiente paso.
+- Publicar con capítulos en YouTube:
+  - Problema
+  - Demo
+  - Beneficios
+  - Cierre

@@ -1,0 +1,35 @@
+================================================================================
+URBANDESK - RESUMEN EJECUTIVO
+================================================================================
+
+URBANDESK es un ecosistema digital para COMUNIDADES INTELIGENTES: una plataforma
+web que centraliza administracion del edificio, operacion de conserjeria,
+seguridad, comunicacion con residentes, comercio vecinal y automatizacion
+(IoT), desde un mismo panel.
+
+No es solo un software de gastos comunes: conecta administracion, residentes,
+conserjeria y tecnologia en una experiencia moderna, modular y escalable.
+
+Cada edificio opera en su propio espacio aislado. La operadora de la plataforma
+puede gestionar multiples comunidades desde un panel global.
+
+PROPUESTA EN UNA FRASE
+----------------------
+
+  Menos planillas y WhatsApp dispersos; mas control, trazabilidad y servicio
+  al residente desde un solo lugar.
+
+AUDIENCIA
+---------
+
+  - Administradores de edificio y comites
+  - Administradoras de condominios
+  - Operadores de conserjeria y seguridad
+  - Grupos inmobiliarios con cartera multi-edificio
+
+TAGLINE COMERCIAL
+-----------------
+
+  Comunidades Inteligentes. Gestion del Futuro.
+
+================================================================================

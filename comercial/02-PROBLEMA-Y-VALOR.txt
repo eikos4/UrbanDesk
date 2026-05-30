@@ -1,0 +1,77 @@
+================================================================================
+URBANDESK - PROBLEMA, SOLUCION Y PROPUESTA DE VALOR
+================================================================================
+
+EL DESAFIO QUE RESUELVE
+-----------------------
+
+  Situacion habitual                    Con URBANDESK
+  --------------------                  ------------
+  Gastos comunes en Excel o correos     Periodos de cobro, cargos por unidad,
+                                        seguimiento de pagos
+
+  Reservas por telefono o cuaderno      Calendario de espacios con validacion
+                                        de horarios
+
+  Visitas y paquetes sin registro       Agenda de visitas, bitacora y modulo
+                                        de recepcion
+
+  Comunicacion fragmentada              Avisos oficiales, encuestas y chat
+  (grupos, murales)                     vecinal del edificio
+
+  Apps o sistemas desconectados         Modulos activables segun necesidad
+                                        y plan
+
+  Residentes sin autoservicio           Portal: pagos, reservas, documentos,
+                                        visitas y mas
+
+
+PARA LA ADMINISTRACION Y EL COMITE
+----------------------------------
+
+  - Dashboard con KPIs en tiempo real: residentes, pagos, reservas,
+    seguridad y actividad
+  - Directorio de residentes y unidades con busqueda, altas, bajas y datos
+    de contacto
+  - Gastos comunes: crear periodos, generar cargos por unidad y marcar pagos
+  - Documentacion institucional: reglamentos, actas y archivos centralizados
+  - Moderacion del marketplace y control de modulos activos
+
+
+PARA CONSERJERIA / RECEPCION
+----------------------------
+
+  - Vista operativa: visitas del dia (esperando, en edificio)
+  - Acciones rapidas: ingreso, salida, denegar visita
+  - Encargos y paquetes: registro, notificacion al residente y retiro
+  - Bitacora de eventos de seguridad en tiempo real
+
+
+PARA LOS RESIDENTES
+-------------------
+
+  - Mi hogar: resumen de pagos pendientes, reservas, visitas, avisos y encargos
+  - Mis pagos, mis reservas y documentos sin depender del administrador
+  - Seguridad: registrar visitas y ver pases de acceso
+  - Marketplace vecinal, comunidad (avisos, encuestas, chat) y automatizacion
+
+
+PARA GRUPOS INMOBILIARIOS / ADMINISTRADORAS
+-------------------------------------------
+
+  - Panel plataforma multi-edificio: alta de comunidades, planes, modulos
+    por edificio e invitacion de administradores
+  - Arquitectura preparada para escalar a decenas o cientos de condominios
+
+
+BENEFICIOS MEDIBLES
+-------------------
+
+  - Reduccion de consultas repetitivas ("cuanto debo?", "hay quincho libre?",
+    "llego un paquete?") via portal residente
+  - Trazabilidad de visitas, accesos y encargos para comite y seguros
+  - Transparencia en avisos y encuestas con resultados en vivo
+  - Valor agregado al residente sin costo de apps separadas
+  - Preparacion para edificio inteligente con modulo IoT
+
+================================================================================

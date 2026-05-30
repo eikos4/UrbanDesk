@@ -1,0 +1,50 @@
+================================================================================
+URBANDESK - COMPARATIVA, CIERRE COMERCIAL Y CONTACTO
+================================================================================
+
+VS. ALTERNATIVAS TRADICIONALES
+------------------------------
+
+  CRITERIO                 EXCEL + WHATSAPP          URBANDESK
+  --------                 ----------------          --------
+  Centralizacion           Baja                      Alta
+  Experiencia residente    Limitada                  Portal dedicado
+  Seguridad y visitas      Manual                    Registrado y auditable
+  Escalabilidad            No                        Multi-edificio
+  multi-edificio
+  Personalizacion          N/A                       Modulos por edificio
+  Imagen / modernizacion   Basica                    Panel profesional actual
+
+
+PROXIMOS PASOS COMERCIALES
+--------------------------
+
+  1. Agendar demo en vivo (30-45 min) con edificio piloto
+  2. Definir plan (Smart vs Enterprise) y modulos a activar
+  3. Firmar propuesta + onboarding con kodesk.cl / URBANDESK
+  4. Piloto 30-60 dias recomendado para administradoras con cartera
+
+
+ONE-PAGER RAPIDO (PARA ENVIAR POR CORREO)
+-----------------------------------------
+
+  URBANDESK centraliza administracion, conserjeria, seguridad, residentes,
+  marketplace y IoT en una plataforma modular.
+
+  Desde $49.990 CLP/mes (plan Edificio Smart, referencial).
+
+  Demo: contacto@URBANDESK.cl
+
+  Tagline: Comunidades Inteligentes. Gestion del Futuro.
+
+
+CONTACTO
+--------
+
+  Comercial / soporte:  contacto@URBANDESK.cl
+  Web / acceso:         app.URBANDESK.cl (segun despliegue)
+  Desarrollo:           kodesk.cl developers
+
+================================================================================
+Documento basado en URBANDESK v0.9 - Carpeta comercial URBANDESK
+================================================================================

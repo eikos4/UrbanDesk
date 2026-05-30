@@ -1,0 +1,63 @@
+================================================================================
+URBANDESK - ANEXOS
+================================================================================
+
+ANEXO A - CHECKLIST PRIMERA REUNION CON EL EDIFICIO
+---------------------------------------------------
+
+  Marque lo que aplique en la evaluacion inicial:
+
+  [ ] Numero de unidades y torres
+  [ ] Administracion interna o administradora externa
+  [ ] Proceso actual de gastos comunes y medios de pago aceptados
+  [ ] Espacios comunes a reservar (quincho, sala, estacionamiento, etc.)
+  [ ] Volumen diario estimado de visitas
+  [ ] Volumen diario estimado de paquetes / encargos
+  [ ] Conserjeria 24/7 o horario restringido
+  [ ] Interes en marketplace vecinal
+  [ ] Interes en automatizacion / IoT
+  [ ] Requisitos de integracion (camaras, torniquetes, biometrico)
+  [ ] Responsable de datos personales en el edificio
+  [ ] Necesidad de politica de privacidad para residentes
+  [ ] Piloto en un edificio antes de despliegue en cartera
+
+
+ANEXO B - GLOSARIO
+------------------
+
+  TERMINO              SIGNIFICADO EN URBANDESK
+  -------              ---------------------
+
+  Edificio /           Inquilino logico en la plataforma (un condominio)
+  comunidad
+
+  Unidad               Departamento, estacionamiento u otra unidad asociada
+
+  Modulo               Funcionalidad activable (ej. Seguridad, Marketplace)
+
+  Plataforma           Vista del operador URBANDESK sobre todos los edificios
+
+  Mi hogar             Dashboard unificado del residente
+
+  Gasto comun          Periodo de cobro con cargos por unidad
+
+  Bitacora             Registro de eventos de seguridad y operacion
+
+  Encargo              Paquete o delivery en conserjeria pendiente de retiro
+
+
+ANEXO C - LISTA DE ARCHIVOS COMERCIALES
+---------------------------------------
+
+  00-INDICE.txt
+  01-RESUMEN-EJECUTIVO.txt
+  02-PROBLEMA-Y-VALOR.txt
+  03-MODULOS-FUNCIONALES.txt
+  04-PLANES-Y-PRECIOS.txt
+  05-ARQUITECTURA-TECNICA.txt
+  06-SEGURIDAD.txt
+  07-IMPLEMENTACION.txt
+  08-COMPARATIVA-Y-CIERRE.txt
+  09-ANEXOS.txt
+
+================================================================================

@@ -1,0 +1,77 @@
+================================================================================
+URBANDESK - PLANES Y PRECIOS
+================================================================================
+
+PLANES COMERCIALES SUGERIDOS
+----------------------------
+
+  PLAN              PRECIO REFERENCIAL        ENFOQUE
+  ----              ------------------        -------
+
+  Residente         Gratis para el residente* Comunidad digital basica
+                    (financiado por edificio
+                     segun politica)
+
+  Edificio Smart    Desde $49.990 CLP/mes     Hasta ~100-120 unidades
+                    (recomendado)
+
+  Enterprise        A medida                  Multitorre / multicomunidad
+
+
+QUE INCLUYE CADA PLAN (REFERENCIA)
+----------------------------------
+
+  RESIDENTE
+    - Marketplace vecinal
+    - Reserva de areas comunes
+    - Avisos y encuestas
+    - Comunicacion con administracion
+
+  EDIFICIO SMART
+    - Dashboard con metricas y KPIs
+    - Gestion de gastos comunes
+    - Modulo de seguridad avanzada
+    - Marketplace y comunidad
+    - Automatizacion basica (segun modulos activos)
+
+  ENTERPRISE
+    - Multicomunidad
+    - API e integraciones IoT
+    - Soporte prioritario 24/7
+    - Onboarding dedicado
+    - Todos los modulos del catalogo
+    - Personalizacion y limites a medida
+
+
+LIMITES TECNICOS POR PLAN (CONFIGURACION ACTUAL)
+-------------------------------------------------
+
+  PLAN          UNIDADES MAX.    DISPOSITIVOS IoT    MODULOS POR DEFECTO
+  ----          -------------    ----------------    -------------------
+
+  Residente     50               0                   Residentes, Comunidad
+
+  Edificio      120              100                 Residentes,
+  Smart                                              Administracion,
+                                                     Seguridad,
+                                                     Marketplace,
+                                                     Comunidad
+
+  Enterprise    500              500                 Catalogo completo
+                                                     (+ Automatizacion)
+
+
+PERSONALIZACION
+---------------
+
+  Los modulos pueden activarse o desactivarse por edificio desde el panel
+  plataforma, sin necesidad de redeploy. Ideal para pilotos o edificios que
+  contratan por fases.
+
+NOTA COMERCIAL
+--------------
+
+  Precios Enterprise y alcance de integraciones sujetos a propuesta formal.
+  Valores en pesos chilenos (CLP), referenciales segun landing producto v0.9.
+
+================================================================================

@@ -1,0 +1,95 @@
+================================================================================
+URBANDESK - MODULOS FUNCIONALES
+================================================================================
+
+URBANDESK se implementa por MODULOS INDEPENDIENTES. Solo se activa lo que cada
+comunidad contrata. La operadora puede activar o desactivar capacidades por
+edificio desde el panel de plataforma.
+
+
+CATALOGO DE MODULOS
+---------------------
+
+  MODULO            DESCRIPCION                              ROLES PRINCIPALES
+  ------            -----------                              -----------------
+
+  Residentes        Directorio, unidades, metricas           Admin edificio
+                    y cuentas de acceso
+
+  Administracion    Gastos comunes, reservas de areas        Admin edificio;
+                    comunes, documentos                      residente (portal)
+
+  Seguridad         Visitas, pases de acceso                 Admin, residente
+                    (QR/RFID/remoto), bitacora
+
+  Recepcion         Desk de conserjeria: visitas,          Admin edificio
+                    encargos, notificaciones
+
+  Marketplace       Publicaciones vecinales,               Residente, admin
+                    categorias, moderacion
+
+  Comunidad         Avisos oficiales, encuestas,            Residente, admin
+                    chat vecinal
+
+  Automatizacion    Dispositivos IoT, escenas               Residente, admin
+                    (llegada, noche, areas comunes)
+
+  Portal residente  Mi hogar, pagos, reservas y             Residente
+                    documentos unificados
+
+
+DETALLE POR MODULO
+------------------
+
+  RESIDENTES
+    - Directorio de residentes del edificio
+    - Busqueda por nombre, correo o departamento
+    - Crear, editar y eliminar residentes y unidades
+    - Metricas: total, activos, asignados a unidad
+
+  ADMINISTRACION
+    - Gastos comunes: periodos, cargos por unidad, marcar pagado
+    - Reservas: espacios (quincho, sala, estacionamiento), confirmar o cancelar
+    - Validacion de solapamiento de horarios
+    - Documentos: actas, reglamentos, archivos del edificio
+
+  SEGURIDAD
+    - Registrar visitas (estados: esperada, ingreso, salida, denegada)
+    - Pases de acceso QR, RFID o remoto
+    - Bitacora: visitas, accesos, incidentes, rondas
+
+  RECEPCION
+    - KPIs: visitas hoy, esperando ingreso, en edificio, encargos
+    - Agenda con departamento y residente anfitrion
+    - Encargos/paquetes: notificar residente y marcar retirado
+
+  MARKETPLACE
+    - Explorar ofertas del edificio (categoria y busqueda)
+    - Publicar productos, servicios, comida
+    - Moderacion admin: ocultar o eliminar publicaciones
+
+  COMUNIDAD
+    - Avisos oficiales (prioridad informativa o urgente, fijar)
+    - Encuestas con votacion unica y resultados en vivo
+    - Chat vecinal del edificio
+
+  AUTOMATIZACION
+    - Dispositivos: luz, enchufe, sensor, termostato, cerradura
+    - Protocolos: Wi-Fi, Zigbee, Matter, Bluetooth
+    - Escenas: llegada, noche, ausencia, areas comunes
+
+
+PERFILES DE USUARIO
+-------------------
+
+  PLATAFORMA     Operador URBANDESK: todos los edificios, planes, usuarios globales
+
+  EDIFICIO       Administrador o encargado: operacion completa del condominio
+  (building)
+
+  RESIDENTE      Propietario o arrendatario: autoservicio y participacion
+
+Autenticacion JWT. Cada sesion queda acotada al edificio y rol. Los datos de un
+edificio no son visibles para otros.
+
+================================================================================

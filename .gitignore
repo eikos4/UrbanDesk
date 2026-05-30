@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+frontend/dist/
+backend/dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+backend/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.sw?
+
+# Local tooling
+.cursor/

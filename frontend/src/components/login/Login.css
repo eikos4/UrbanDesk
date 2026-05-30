@@ -1,0 +1,78 @@
+.login-visual-grid {
+  animation: loginGridDrift 24s linear infinite;
+}
+
+.login-visual-glow {
+  animation: loginGlow 5s ease-in-out infinite;
+}
+
+.login-visual-building {
+  animation: loginBuildingIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.login-visual-window {
+  animation: loginWindowGlow 3s ease-in-out infinite;
+}
+
+.login-visual-network {
+  stroke-dasharray: 10 14;
+  animation: loginNetworkFlow 11s linear infinite;
+}
+
+.login-visual-scan {
+  animation: loginScan 7s linear infinite;
+}
+
+.login-visual-chip {
+  animation: loginFloat 5s ease-in-out infinite;
+}
+
+.login-visual-orb {
+  animation: loginPulse 3s ease-in-out infinite;
+}
+
+.login-form-card {
+  animation: loginFormIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.login-form-glow {
+  background: linear-gradient(
+    135deg,
+    rgba(27, 27, 255, 0.12) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(30, 58, 95, 0.08) 100%
+  );
+}
+
+.login-role-pill {
+  transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-input-ring:focus-within {
+  border-color: #1b1bff;
+  box-shadow: 0 0 0 3px rgba(27, 27, 255, 0.15);
+}
+
+.login-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.55s ease;
+}
+
+.login-btn-shine:hover::after {
+  transform: translateX(100%);
+}

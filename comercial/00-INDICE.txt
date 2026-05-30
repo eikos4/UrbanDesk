@@ -1,0 +1,31 @@
+================================================================================
+                         URBANDESK - CARPETA COMERCIAL
+              Documentacion tecnico-comercial para edificios y comunidades
+================================================================================
+
+Version producto: 0.9
+Contacto: contacto@URBANDESK.cl
+Desarrollo: kodesk.cl
+
+ARCHIVOS DE ESTA CARPETA
+------------------------
+
+  01-RESUMEN-EJECUTIVO.txt     Vision general y propuesta en una frase
+  02-PROBLEMA-Y-VALOR.txt      Desafios que resuelve y beneficios por perfil
+  03-MODULOS-FUNCIONALES.txt   Catalogo de modulos y roles
+  04-PLANES-Y-PRECIOS.txt      Planes comerciales y limites tecnicos
+  05-ARQUITECTURA-TECNICA.txt  Stack, multi-tenant, integraciones
+  06-SEGURIDAD.txt             Acceso, aislamiento y cumplimiento
+  07-IMPLEMENTACION.txt        Fases de onboarding y demo
+  08-COMPARATIVA-Y-CIERRE.txt  vs alternativas, proximos pasos
+  09-ANEXOS.txt                Checklist evaluacion y glosario
+
+USO RECOMENDADO
+---------------
+
+  - Enviar 01 + 04 + 08 como one-pager comercial rapido
+  - Reunion con comite: 01, 02, 03, 04
+  - Reunion con TI o administradora: 05, 06, 07
+  - Primera visita al edificio: 09 (checklist)
+
+================================================================================

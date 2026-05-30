@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+/* Tema: body.light / body.dark (no la clase .dark por defecto de Tailwind) */
+@custom-variant dark (&:where(body.dark, body.dark *));
+@custom-variant light (&:where(body.light, body.light *));
+
+@theme {
+  /* Legacy colors (kept for backwards compatibility with app if needed) */
+  --color-domo-cobalt: #1b1bff;
+  --color-domo-black: #0a0a0a;
+  --color-domo-gray: #1f1f1f;
+  --color-domo-cream: #f7f7f7;
+
+  /* New Brand Colors */
+  --color-domo-deepblue: #1E3A5F;
+  --color-domo-graphite: #2C2F36;
+  /* Alias: antes turquesa, ahora azul cobalto */
+  --color-domo-turquoise: #1b1bff;
+  --color-domo-softwhite: #F5F7FA;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    @apply antialiased scroll-smooth;
+  }
+
+  body {
+    @apply font-sans min-h-screen transition-colors duration-300;
+  }
+
+  body.light {
+    @apply bg-domo-softwhite text-domo-deepblue;
+  }
+
+  body.dark {
+    @apply bg-domo-graphite text-domo-softwhite;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply backdrop-blur-xl border rounded-2xl transition-all duration-300;
+  }
+
+  body.light .glass-panel {
+    @apply bg-white/70 border-white/40 shadow-[0_8px_32px_rgba(30,58,95,0.05)];
+  }
+
+  body.dark .glass-panel {
+    @apply bg-domo-graphite/60 border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.4)];
+  }
+
+  .glow-cobalt {
+    box-shadow: 0 0 24px rgba(27, 27, 255, 0.25);
+  }
+
+  .glow-turquoise {
+    box-shadow: 0 0 24px rgba(27, 27, 255, 0.25);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-domo-cobalt to-domo-deepblue bg-clip-text text-transparent;
+  }
+
+  body.dark .gradient-text {
+    @apply bg-gradient-to-r from-domo-cobalt to-domo-softwhite bg-clip-text text-transparent;
+  }
+
+  .text-secondary {
+    @apply text-domo-deepblue/70;
+  }
+
+  body.dark .text-secondary {
+    @apply text-domo-softwhite/60;
+  }
+
+  /* Tema oscuro: textos azul/gris legibles sobre fondos oscuros */
+  body.dark .text-domo-deepblue {
+    color: var(--color-domo-softwhite);
+  }
+
+  body.dark .text-domo-deepblue\/40 {
+    color: color-mix(in srgb, var(--color-domo-softwhite) 40%, transparent);
+  }
+
+  body.dark .text-domo-deepblue\/50 {
+    color: color-mix(in srgb, var(--color-domo-softwhite) 50%, transparent);
+  }
+
+  body.dark .text-domo-deepblue\/60 {
+    color: color-mix(in srgb, var(--color-domo-softwhite) 60%, transparent);
+  }
+
+  body.dark .text-domo-deepblue\/70 {
+    color: color-mix(in srgb, var(--color-domo-softwhite) 70%, transparent);
+  }
+
+  body.dark .text-domo-deepblue\/80 {
+    color: color-mix(in srgb, var(--color-domo-softwhite) 80%, transparent);
+  }
+
+  body.dark .text-domo-gray {
+    color: color-mix(in srgb, var(--color-domo-softwhite) 55%, transparent);
+  }
+
+  body.dark .border-domo-black\/8,
+  body.dark .border-domo-black\/10 {
+    border-color: color-mix(in srgb, var(--color-domo-softwhite) 12%, transparent);
+  }
+
+  body.dark .border-domo-deepblue\/10,
+  body.dark .border-domo-deepblue\/15 {
+    border-color: color-mix(in srgb, var(--color-domo-softwhite) 14%, transparent);
+  }
+
+  body.dark .bg-domo-softwhite {
+    background-color: color-mix(in srgb, var(--color-domo-softwhite) 10%, transparent);
+    border-color: color-mix(in srgb, var(--color-domo-softwhite) 14%, transparent);
+  }
+
+  body.light .modal-panel {
+    @apply bg-white text-domo-deepblue;
+  }
+
+  body.dark .modal-panel {
+    @apply bg-[#363a42] text-domo-softwhite border-white/10;
+  }
+
+  body.dark .modal-panel input,
+  body.dark .modal-panel select,
+  body.dark .modal-panel textarea {
+    @apply bg-white/5 border-white/15 text-domo-softwhite placeholder:text-domo-softwhite/40;
+  }
+
+  body.dark .modal-panel label,
+  body.dark .modal-panel .modal-panel-title {
+    @apply text-domo-softwhite;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl bg-domo-cobalt text-domo-cream font-semibold transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5;
+    box-shadow: 0 4px 20px rgba(27, 27, 255, 0.35);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl border-2 border-domo-cobalt text-domo-cobalt font-semibold transition-all duration-300 hover:bg-domo-cobalt/10 hover:-translate-y-0.5;
+  }
+
+  .home-page {
+    @apply bg-domo-softwhite text-domo-deepblue;
+  }
+
+  .home-card {
+    @apply bg-white/50 backdrop-blur-lg border border-white/50 rounded-2xl shadow-sm shadow-domo-deepblue/[0.05] transition-all duration-300;
+  }
+  
+  body.dark .home-card {
+    @apply bg-domo-graphite/40 border-white/5 shadow-md shadow-black/20;
+  }
+
+  .home-card:hover {
+    @apply shadow-lg shadow-domo-cobalt/20 border-domo-cobalt/30 -translate-y-1;
+  }
+
+  .home-section-label {
+    @apply text-domo-cobalt text-xs font-bold uppercase tracking-[0.2em];
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Login — animaciones skyline */
+  .login-draw-stroke {
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: loginDraw 2.2s ease-out forwards;
+  }
+
+  .login-building {
+    opacity: 0;
+    animation: loginBuildingIn 0.8s ease-out forwards;
+  }
+
+  .login-window {
+    animation: loginWindowGlow 3s ease-in-out infinite;
+  }
+
+  .login-scan-line {
+    opacity: 0;
+    animation: loginScan 6s linear infinite;
+  }
+
+  .login-grid-move {
+    animation: loginGridDrift 20s linear infinite;
+  }
+
+  .login-network-line {
+    stroke-dasharray: 8 12;
+    animation: loginNetworkFlow 12s linear infinite;
+  }
+
+  .login-network-line-slow {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: loginDraw 3s ease-out 0.8s forwards, loginNetworkFlow 18s linear 3s infinite;
+  }
+
+  .login-float-particle {
+    animation: loginFloat 5s ease-in-out infinite;
+  }
+
+  .login-pulse-dot {
+    animation: loginPulse 2s ease-in-out infinite;
+  }
+
+  .login-glow-pulse {
+    animation: loginGlow 4s ease-in-out infinite;
+  }
+
+  .login-form-enter {
+    animation: loginFormIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .login-role-pill {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .login-input:focus {
+    box-shadow: 0 0 0 3px rgba(27, 27, 255, 0.2);
+  }
+
+  .login-btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.25) 50%,
+      transparent 60%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .login-btn-shine:hover::after {
+    transform: translateX(100%);
+  }
+
+  @keyframes loginDraw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes loginBuildingIn {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes loginWindowGlow {
+    0%, 100% {
+      fill: rgba(27, 27, 255, 0.05);
+      stroke: rgba(27, 27, 255, 0.25);
+    }
+    50% {
+      fill: rgba(27, 27, 255, 0.35);
+      stroke: rgba(27, 27, 255, 0.7);
+    }
+  }
+
+  @keyframes loginScan {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    15% {
+      opacity: 0.6;
+    }
+    85% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+
+  @keyframes loginGridDrift {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(48px, 48px);
+    }
+  }
+
+  @keyframes loginNetworkFlow {
+    to {
+      stroke-dashoffset: -120;
+    }
+  }
+
+  @keyframes loginFloat {
+    0%, 100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes loginPulse {
+    0%, 100% {
+      opacity: 0.5;
+      r: 2;
+    }
+    50% {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px #1b1bff);
+    }
+  }
+
+  @keyframes loginGlow {
+    0%, 100% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes loginFormIn {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Centro de comando recepción (estilo smart building) */
+  .reception-desk {
+    font-family: var(--font-sans);
+  }
+
+  .reception-floor-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(77, 139, 255, 0.35) transparent;
+  }
+
+  .reception-floor-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .reception-floor-scroll::-webkit-scrollbar-thumb {
+    background: rgba(77, 139, 255, 0.35);
+    border-radius: 4px;
+  }
+
+}

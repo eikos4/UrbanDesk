@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es-ES" data-theme="light" style=""><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" data-editor-preserved="true">
+    
+    <title>URBANDESK - Dossier Técnico-Comercial</title>
+    
+    
+    
+    <style>
+      /* Base styles mandated by system, enhanced for premium document feel */
+      html {
+        background-color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        max-width: none;
+        margin: 0;
+        padding: 28px 32px 48px;
+        position: relative;
+        box-sizing: border-box;
+        background-color: #ffffff;
+        box-shadow: none;
+        border-radius: 0;
+        font-family: 'Inter', sans-serif;
+        font-size: 11pt;
+        line-height: 1.6;
+        color: #334155;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: #0f172a;
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+        line-height: 1.3;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+      }
+
+      .section-num {
+        background: #e0e7ff;
+        color: #4338ca;
+        border-radius: 8px;
+        padding: 0.2rem 0.6rem;
+        font-size: 1.1rem;
+        font-weight: 800;
+      }
+
+      h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      h4 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 0;
+        color: #3730a3;
+      }
+
+      p {
+        margin-top: 0;
+        margin-bottom: 1rem;
+      }
+
+      ul {
+        margin-top: 0;
+        margin-bottom: 1rem;
+        padding-left: 1.5rem;
+      }
+
+      li {
+        margin-bottom: 0.5rem;
+      }
+
+      /* Navigation */
+      .report-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        background: #f8fafc;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 2.5rem;
+        border: 1px solid #e2e8f0;
+        justify-content: center;
+      }
+
+      .report-nav a {
+        color: #475569;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, #1e40af 0%, #4338ca 100%);
+        color: #ffffff;
+        padding: 3rem 2.5rem;
+        border-radius: 16px;
+        text-align: center;
+        margin-bottom: 3rem;
+        box-shadow: 0 4px 20px rgba(67, 56, 202, 0.2);
+      }
+
+      .hero h1 {
+        color: #ffffff;
+        margin: 0 0 0.5rem 0;
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        border: none;
+        padding: 0;
+      }
+
+      .hero .subtitle {
+        font-size: 1.25rem;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+        color: #e0e7ff;
+      }
+
+      .hero .tagline {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 0.5rem 1.5rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 1rem;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* Cards & Highlight Blocks */
+      .card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid #e2e8f0;
+        box-shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.05),
+          0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        margin-bottom: 1.5rem;
+      }
+
+      .value-prop {
+        background: linear-gradient(to right, #eff6ff, #f8fafc);
+        border-left: 5px solid #3b82f6;
+        padding: 2rem;
+        font-size: 1.1rem;
+        color: #0f172a;
+      }
+
+      .value-prop strong {
+        color: #1d4ed8;
+        font-size: 1.2rem;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .alert-box {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-left: 4px solid #ef4444;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        margin-top: 1.5rem;
+      }
+
+      .alert-box h4 {
+        color: #b91c1c;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Grids */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+      }
+
+      /* Pricing Cards */
+      .pricing-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .pricing-card.recommended {
+        background: #ffffff;
+        border: 2px solid #4338ca;
+        box-shadow: 0 10px 15px -3px rgba(67, 56, 202, 0.1);
+        position: relative;
+      }
+
+      .pricing-badge {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #4338ca;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        text-transform: uppercase;
+      }
+
+      .pricing-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+        text-align: center;
+      }
+
+      .pricing-price {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #3730a3;
+        text-align: center;
+        margin-bottom: 0.25rem;
+      }
+
+      .pricing-note {
+        font-size: 0.75rem;
+        color: #64748b;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+      }
+
+      .pricing-card ul {
+        font-size: 0.9rem;
+        padding-left: 1.25rem;
+        margin-bottom: 0;
+        color: #475569;
+      }
+
+      /* Tables */
+      .table-wrapper {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+        background: #ffffff;
+      }
+
+      th,
+      td {
+        padding: 1rem 1.25rem;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: top;
+      }
+
+      th {
+        background-color: #f8fafc;
+        font-weight: 700;
+        color: #334155;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #f1f5f9;
+        color: #475569;
+        margin-right: 0.25rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .badge.admin {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .badge.residente {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .badge.recepcion {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      /* CTA Section */
+      .cta-block {
+        background: #0f172a;
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 2.5rem;
+        text-align: center;
+        margin-top: 3.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .cta-block h2 {
+        border: none;
+        color: #ffffff;
+        justify-content: center;
+        margin-top: 0;
+      }
+
+      .cta-block p {
+        color: #94a3b8;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 2rem auto;
+      }
+
+      .cta-contact {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 1.5rem;
+        border-radius: 12px;
+        display: inline-block;
+        text-align: left;
+      }
+
+      .cta-contact strong {
+        color: #e0e7ff;
+      }
+
+      /* Checklist */
+      .checklist {
+        list-style: none;
+        padding: 0;
+      }
+
+      .checklist li {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        color: #334155;
+        font-size: 0.95rem;
+      }
+
+      .checkbox-fake {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #cbd5e1;
+        border-radius: 4px;
+        margin-right: 1rem;
+        background: #ffffff;
+        flex-shrink: 0;
+      }
+
+      /* Utilities */
+      .text-sm {
+        font-size: 0.85rem;
+        color: #64748b;
+      }
+      .mt-2 {
+        margin-top: 2rem;
+      }
+    </style>
+  </head>
+  <body style="">
+    
+    <nav class="report-nav">
+      <a href="#ejecutivo">Resumen Ejecutivo</a>
+      <a href="#solucion">La Solución</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#planes">Planes y Precios</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#implementacion">Implementación</a>
+    </nav>
+
+    
+    <header class="hero">
+      <h1>URBANDESK</h1>
+      <p class="subtitle">Documentación Técnico-Comercial para Edificios y Comunidades</p>
+      <div class="tagline">Comunidades Inteligentes. Gestión del Futuro.</div>
+    </header>
+
+    
+    <h2 id="ejecutivo"><span class="section-num">1</span> Resumen Ejecutivo</h2>
+    <p>
+      URBANDESK es un ecosistema digital diseñado para <strong>COMUNIDADES INTELIGENTES</strong>: una plataforma web de
+      alto rendimiento que centraliza la administración del edificio, la operación operativa de conserjería, la
+      seguridad, la comunicación efectiva con residentes, el comercio vecinal y la automatización (IoT), todo operado
+      desde un mismo panel de control.
+    </p>
+    <p>
+      No se trata únicamente de un software de gastos comunes; URBANDESK conecta a la administración, los residentes, la
+      conserjería y la tecnología en una experiencia unificada, moderna, modular y altamente escalable. Cada edificio
+      opera en su propio espacio aislado y seguro, mientras que la operadora de la plataforma o la inmobiliaria puede
+      gestionar múltiples comunidades desde un panel global consolidado.
+    </p>
+
+    <div class="card value-prop">
+      <strong>Nuestra Propuesta de Valor</strong>
+      <p style="margin: 0">
+        Transformamos el caos de planillas aisladas y grupos de WhatsApp dispersos en una experiencia digital integrada.
+        Ofrecemos más control operativo, trazabilidad auditable y un servicio superior al residente desde un solo lugar.
+      </p>
+    </div>
+
+    
+    <h2 id="solucion"><span class="section-num">2</span> Problemática Actual vs. Solución URBANDESK</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 50%">El Desafío (Situación Habitual)</th>
+            <th style="width: 50%">La Solución (Con URBANDESK)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gastos comunes gestionados en Excel, papeles impresos o correos informales.</td>
+            <td>
+              <strong>Periodos de cobro estructurados</strong>, cargos automatizados por unidad y seguimiento de pagos
+              en línea.
+            </td>
+          </tr>
+          <tr>
+            <td>Reservas de espacios realizadas por teléfono, correo o en un cuaderno físico.</td>
+            <td>
+              <strong>Calendario digital 24/7</strong> de espacios comunes con validación de horarios y normativas
+              automatizadas.
+            </td>
+          </tr>
+          <tr>
+            <td>Visitas y entrega de paquetes sin registro formal, expuestos a vulnerabilidades.</td>
+            <td>
+              <strong>Agenda de visitas y bitácora de seguridad</strong> auditable, respaldado por un módulo
+              especializado de recepción.
+            </td>
+          </tr>
+          <tr>
+            <td>Comunicación fragmentada y caótica (murales de corcho, múltiples grupos de chat).</td>
+            <td>
+              <strong>Avisos oficiales priorizados</strong>, encuestas vinculantes y chat vecinal oficial moderado del
+              edificio.
+            </td>
+          </tr>
+          <tr>
+            <td>Residentes frustrados por la falta de información y acceso al autoservicio.</td>
+            <td>
+              <strong>Portal dedicado "Mi Hogar"</strong> para pagos, reservas, documentos y visitas desde cualquier
+              dispositivo.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+    <h2 id="beneficios"><span class="section-num">3</span> Beneficios por Perfil</h2>
+    <p>La plataforma está diseñada para generar impacto positivo en todos los actores del ecosistema residencial.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Para la Administración y el Comité</h4>
+        <ul>
+          <li>Dashboard gerencial con KPIs en tiempo real: flujo de residentes, pagos, reservas y seguridad.</li>
+          <li>Directorio de residentes y unidades centralizado con búsqueda avanzada, altas y bajas.</li>
+          <li>Gestión eficiente de gastos comunes: creación de periodos, cargos y registro de pagos.</li>
+          <li>Documentación institucional (reglamentos, actas, balances) resguardada y accesible.</li>
+          <li>Control total sobre los módulos activos y moderación del marketplace vecinal.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Para Conserjería y Recepción</h4>
+        <ul>
+          <li>Vista operativa enfocada en el control de acceso: visitas del día, ingresos y salidas.</li>
+          <li>Acciones de seguridad con un clic: registrar ingreso, marcar salida o denegar visita.</li>
+          <li>Gestión trazable de encargos y paquetes con notificación automática al residente.</li>
+          <li>Bitácora inmutable de eventos de seguridad y rondas en tiempo real.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Para los Residentes</h4>
+        <ul>
+          <li>Espacio "Mi hogar": panel unificado con pagos pendientes, reservas activas y visitas.</li>
+          <li>Autoservicio total para trámites diarios sin depender de los horarios del administrador.</li>
+          <li>Registro anticipado de visitas propias y visualización de pases de acceso autorizados.</li>
+          <li>Participación comunitaria activa mediante marketplace vecinal, avisos y encuestas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Para Grupos Inmobiliarios</h4>
+        <ul>
+          <li>Panel Multi-tenant: alta de nuevas comunidades, asignación de planes y configuración global.</li>
+          <li>Visibilidad cruzada de carteras de edificios desde una única cuenta maestra.</li>
+          <li>Gestión centralizada de carteras con decenas o cientos de condominios desde un solo panel.</li>
+        </ul>
+      </div>
+    </div>
+
+    
+    <h2 id="modulos"><span class="section-num">4</span> Catálogo de Módulos Funcionales</h2>
+    <p>
+      URBANDESK se implementa mediante una arquitectura modular. Cada comunidad activa únicamente las capacidades que
+      necesita y contrata, manteniendo una interfaz limpia y adaptada a su realidad.
+    </p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Módulo</th>
+            <th>Descripción Funcional</th>
+            <th>Roles Principales</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Residentes</strong></td>
+            <td>Directorio del edificio, registro de unidades, métricas demográficas y cuentas de acceso.</td>
+            <td><span class="badge admin">Admin</span></td>
+          </tr>
+          <tr>
+            <td><strong>Administración</strong></td>
+            <td>Gestión financiera de gastos comunes, reservas de áreas comunes, documentos y normativas.</td>
+            <td><span class="badge admin">Admin</span> <span class="badge residente">Residente</span></td>
+          </tr>
+          <tr>
+            <td><strong>Seguridad</strong></td>
+            <td>Control de visitas, pases de acceso digital (QR/RFID/remoto) y bitácora de eventos.</td>
+            <td><span class="badge admin">Admin</span> <span class="badge residente">Residente</span></td>
+          </tr>
+          <tr>
+            <td><strong>Recepción</strong></td>
+            <td>Desk operativo de conserjería: control ágil de visitas, registro de paquetes y notificaciones.</td>
+            <td><span class="badge admin">Admin</span> <span class="badge recepcion">Recepción</span></td>
+          </tr>
+          <tr>
+            <td><strong>Marketplace</strong></td>
+            <td>Espacio de publicaciones vecinales, categorías comerciales y sistema de moderación.</td>
+            <td><span class="badge residente">Residente</span> <span class="badge admin">Admin</span></td>
+          </tr>
+          <tr>
+            <td><strong>Comunidad</strong></td>
+            <td>Canal de avisos oficiales de la administración, sistema de encuestas y chat vecinal.</td>
+            <td><span class="badge residente">Residente</span> <span class="badge admin">Admin</span></td>
+          </tr>
+          <tr>
+            <td><strong>Automatización</strong></td>
+            <td>Gestión de dispositivos IoT y configuración de escenas (llegada, noche, áreas comunes).</td>
+            <td><span class="badge residente">Residente</span> <span class="badge admin">Admin</span></td>
+          </tr>
+          <tr>
+            <td><strong>Portal Residente</strong></td>
+            <td>Interfaz central "Mi hogar", unificando el ecosistema habitacional en un solo lugar.</td>
+            <td><span class="badge residente">Residente</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+    <h2 id="planes"><span class="section-num">5</span> Planes y Precios Sugeridos</h2>
+    <p class="text-sm" style="margin-bottom: 1.5rem">
+      <em>* Nota Comercial: Los valores presentados son en pesos chilenos (CLP) y tienen carácter estrictamente
+        referencial basados en la versión 0.9. Los precios del modelo Enterprise y el alcance de las integraciones
+        IoT/Hardware se encuentran sujetos a evaluación técnica y propuesta formal.</em>
+    </p>
+
+    <div class="grid-3">
+      <div class="pricing-card">
+        <div class="pricing-title">Residente</div>
+        <div class="pricing-price">Gratis*</div>
+        <div class="pricing-note">Para el usuario final (Financiado por la comunidad)</div>
+        <ul>
+          <li>Hasta 50 unidades habilitadas</li>
+          <li>Comunidad digital básica</li>
+          <li>Módulo Marketplace Vecinal</li>
+          <li>Reserva simple de áreas comunes</li>
+          <li>Avisos y encuestas</li>
+          <li>0 Dispositivos IoT</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card recommended">
+        <div class="pricing-badge">Recomendado</div>
+        <div class="pricing-title">Edificio Smart</div>
+        <div class="pricing-price">
+          22 UF <span style="font-size: 1rem; color: #64748b; font-weight: 600">anuales</span>
+        </div>
+        <div class="pricing-note">Ideal para condominios estándar</div>
+        <ul>
+          <li>Hasta 120 unidades habilitadas</li>
+          <li><strong>Dashboard métricas y KPIs</strong></li>
+          <li><strong>Gestión de Gastos Comunes</strong></li>
+          <li>Módulo de Seguridad Avanzada</li>
+          <li>Conserjería y Recepción</li>
+          <li>Hasta 100 Dispositivos IoT</li>
+          <li>Todos los beneficios del plan base</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-title">Enterprise</div>
+        <div class="pricing-price">A Medida</div>
+        <div class="pricing-note">Para carteras y grandes desarrollos</div>
+        <ul>
+          <li>Multitorre / Multicomunidad</li>
+          <li>Límites personalizados (500+ unid.)</li>
+          <li><strong>API e integraciones IoT avanzadas</strong></li>
+          <li>Soporte técnico prioritario 24/7</li>
+          <li>Onboarding y despliegue dedicado</li>
+          <li>Catálogo de módulos completo</li>
+          <li>Hardware y control de acceso físico</li>
+        </ul>
+      </div>
+    </div>
+
+    
+    <h2 id="seguridad"><span class="section-num">6</span> Seguridad y Privacidad</h2>
+    <p>La protección de la información corporativa y personal es el pilar fundamental en el ecosistema URBANDESK.</p>
+
+    <ul>
+      <li>
+        <strong>Control de Acceso Estricto:</strong> Autenticación segmentada por roles (platform, building, resident).
+        Todas las rutas de la API están protegidas por middleware de verificación de JSON Web Tokens (JWT Bearer).
+      </li>
+      <li>
+        <strong>Aislamiento Lógico de Datos:</strong> Todas las consultas a la base de datos exigen y filtran
+        obligatoriamente por el <code>building_id</code> asociado al token activo. Un edificio no puede acceder
+        técnicamente a datos de otro.
+      </li>
+      <li>
+        <strong>Criptografía de Credenciales:</strong> El sistema prohíbe el almacenamiento de contraseñas en texto
+        plano. Se emplea el algoritmo <code>bcrypt</code> (hash) para el cifrado y salvaguarda de credenciales.
+      </li>
+      <li>
+        <strong>Trazabilidad Operativa (Log):</strong> Registro inmutable en bitácora para visitas, accesos, rondas de
+        seguridad y notificaciones a residentes.
+      </li>
+    </ul>
+
+    <div class="alert-box">
+      <h4>Cumplimiento Normativo de Datos Personales (Chile)</h4>
+      <p style="margin: 0; font-size: 0.95rem">
+        En cumplimiento estricto con la <strong>Ley 19.628</strong> sobre protección de la vida privada, URBANDESK
+        recomienda establecer un <em>Anexo de Encargo de Tratamiento</em> entre la administración del edificio
+        (responsable) y la plataforma (encargado). La plataforma provee los mecanismos para publicar la política de
+        privacidad visible para los residentes y permite el borrado de datos (derecho ARCO).
+      </p>
+    </div>
+
+    
+    <h2 id="implementacion"><span class="section-num">7</span> Fases de Implementación y Onboarding</h2>
+    <p>
+      El proceso de adopción está metodológicamente diseñado para generar valor funcional en un plazo inferior a dos
+      semanas.
+    </p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Fase de Despliegue</th>
+            <th>Actividades Principales</th>
+            <th>Plazo Orientativo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Diagnóstico Inicial</strong></td>
+            <td>
+              Levantamiento de unidades, definición de módulos a activar e identificación de integraciones (cámaras,
+              hardware).
+            </td>
+            <td>1 Reunión</td>
+          </tr>
+          <tr>
+            <td><strong>2. Alta en Plataforma</strong></td>
+            <td>
+              Creación del entorno <em>tenant</em> del edificio, asignación del plan comercial y creación del
+              administrador maestro.
+            </td>
+            <td>1 Día</td>
+          </tr>
+          <tr>
+            <td><strong>3. Data y Carga Inicial</strong></td>
+            <td>Importación de listado de unidades, directorio de residentes, espacios comunes y reglamentos base.</td>
+            <td>3 a 5 Días</td>
+          </tr>
+          <tr>
+            <td><strong>4. Capacitación</strong></td>
+            <td>
+              Formación dividida: Administrador (Métricas, Gastos, App) y Conserjería (Uso de Recepción y Control de
+              Visitas).
+            </td>
+            <td>2 Sesiones</td>
+          </tr>
+          <tr>
+            <td><strong>5. Lanzamiento Oficial</strong></td>
+            <td>Envío de correos de invitación a residentes y activación del portal de autoservicio "Mi hogar".</td>
+            <td>Semana 2</td>
+          </tr>
+          <tr>
+            <td><strong>6. Etapa Go-Live</strong></td>
+            <td>Acompañamiento operativo, soporte de dudas frecuentes y estabilización del ecosistema.</td>
+            <td>Primeros 30 Días</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+    <h2 id="comparativa"><span class="section-num">8</span> Comparativa de Gestión</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio de Evaluación</th>
+            <th>Gestión Tradicional (Excel + WhatsApp)</th>
+            <th>Ecosistema URBANDESK</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Centralización Operativa</strong></td>
+            <td>Baja. Información dispersa en correos, cuadernos y planillas locales.</td>
+            <td><strong>Alta.</strong> Un dashboard único consolida seguridad, finanzas y comunidad.</td>
+          </tr>
+          <tr>
+            <td><strong>Experiencia del Residente</strong></td>
+            <td>Pasiva y altamente dependiente de la disponibilidad de la administración.</td>
+            <td><strong>Autoservicio 24/7</strong> mediante portal dedicado (PC y Móvil).</td>
+          </tr>
+          <tr>
+            <td><strong>Control de Visitas</strong></td>
+            <td>Manual, propenso a errores, pérdida de datos e ilegibilidad.</td>
+            <td><strong>Digital, instantáneo y auditable</strong> en tiempo real con notificaciones.</td>
+          </tr>
+          <tr>
+            <td><strong>Escalabilidad Inmobiliaria</strong></td>
+            <td>Nula. Cada edificio nuevo multiplica exponencialmente el trabajo manual.</td>
+            <td><strong>Nativa.</strong> Gestión multi-edificio para control de carteras enteras.</td>
+          </tr>
+          <tr>
+            <td><strong>Percepción de Plusvalía</strong></td>
+            <td>Básica, estancada en modelos de administración informales.</td>
+            <td><strong>Premium.</strong> Edificio conectado que proyecta modernidad y control.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+    <div class="cta-block">
+      <h2>Dé el paso hacia la Gestión del Futuro</h2>
+      <p>
+        URBANDESK centraliza la administración, la conserjería, la seguridad y el entorno de sus residentes en una
+        plataforma profesional, modular y preparada para integrar el Internet de las Cosas (IoT).
+      </p>
+
+      <div class="cta-contact">
+        <div style="margin-bottom: 0.5rem"><strong>Próximos Pasos Recomendados:</strong></div>
+        <ol style="margin: 0 0 1.5rem 0; padding-left: 1.5rem; color: #cbd5e1; font-size: 0.95rem">
+          <li>Agendar una demostración en vivo (30-45 min) del panel de administración.</li>
+          <li>Definir el alcance de módulos y modalidad (Smart o Enterprise).</li>
+          <li>Acordar ejecución de un piloto (30-60 días) para administradoras con cartera.</li>
+        </ol>
+
+        <div style="font-size: 0.95rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1rem">
+          <strong>Contacto Comercial y Soporte:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5d3e3233293c3e29321d3932303239382e36733e31">[email&#160;protected]</a>&nbsp;</div><div style="font-size: 0.95rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1rem">&nbsp;          <strong>Plataforma de Acceso:</strong>&nbsp;www.URBANDESK.cl&nbsp;</div><div style="font-size: 0.95rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1rem">
+          <strong>Desarrollo Tecnológico:</strong> kodesk.cl and Leucode.IA</div>
+      </div>
+    </div>
+
+    
+    <h2 id="anexo-a" style="margin-top: 4rem">
+      <span class="section-num">A</span> Anexo: Checklist de Diagnóstico Inicial
+    </h2>
+    <p>
+      Utilice esta lista de verificación durante la primera reunión técnica con el comité o la comunidad para
+      estructurar correctamente la implementación de la plataforma:
+    </p>
+
+    <ul class="checklist">
+      <li>
+        <span class="checkbox-fake"></span> Cantidad exacta de unidades habitacionales, locales y torres en el
+        condominio.
+      </li>
+      <li>
+        <span class="checkbox-fake"></span> Modelo de gestión actual: Administración interna (comité) o administradora
+        externa.
+      </li>
+      <li>
+        <span class="checkbox-fake"></span> Proceso vigente para el cálculo de gastos comunes y medios de recaudación.
+      </li>
+      <li>
+        <span class="checkbox-fake"></span> Inventario de espacios comunes sujetos a reserva (quincho, sala multiuso,
+        estacionamiento de visitas).
+      </li>
+      <li><span class="checkbox-fake"></span> Volumen diario estimado de control de accesos y visitas.</li>
+      <li><span class="checkbox-fake"></span> Volumen diario estimado de recepción de paquetería y delivery.</li>
+      <li>
+        <span class="checkbox-fake"></span> Turnos y horario de conserjería (Operación 24/7 vs. jornada restringida).
+      </li>
+      <li>
+        <span class="checkbox-fake"></span> Interés del comité en potenciar la economía circular vía Marketplace
+        vecinal.
+      </li>
+      <li>
+        <span class="checkbox-fake"></span> Proyección de requerimientos Enterprise: Automatización, IoT y domótica.
+      </li>
+      <li>
+        <span class="checkbox-fake"></span> Requisitos futuros de integración de hardware (cámaras, torniquetes,
+        biometría).
+      </li>
+      <li>
+        <span class="checkbox-fake"></span> Designación formal del responsable del tratamiento de datos personales en el
+        edificio.
+      </li>
+      <li>
+        <span class="checkbox-fake"></span> Necesidad de implementar política de privacidad visible en el portal
+        residente.
+      </li>
+    </ul>
+
+</body></html>
