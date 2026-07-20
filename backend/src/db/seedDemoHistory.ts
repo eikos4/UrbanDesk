@@ -256,7 +256,29 @@ async function seedHistoricalParcels(pool: Pool, residents: ResidentRow[]): Prom
   }
 }
 
+const DEMO_HISTORY_MIGRATION = 'demo_history_seed_v1'
+
 export async function seedDemoHistory(pool: Pool): Promise<void> {
+  const applied = await pool.query(
+    `SELECT 1 FROM schema_migrations WHERE id = $1`,
+    [DEMO_HISTORY_MIGRATION]
+  )
+  if ((applied.rowCount ?? 0) > 0) {
+    return
+  }
+
+  const { rows: periodRows } = await pool.query<{ count: string }>(
+    `SELECT COUNT(*)::text AS count FROM expense_periods
+     WHERE building_id = $1 AND id LIKE 'exp-%-gc'`,
+    [BUILDING_ID]
+  )
+  if (Number(periodRows[0]?.count ?? 0) >= 3) {
+    await pool.query(`INSERT INTO schema_migrations (id) VALUES ($1) ON CONFLICT (id) DO NOTHING`, [
+      DEMO_HISTORY_MIGRATION,
+    ])
+    return
+  }
+
   console.log('[db] Seed histórico demo (últimos 2 meses)...')
   await ensureResidentPopulation(pool)
   const residents = await getResidents(pool)
@@ -347,5 +369,8 @@ export async function seedDemoHistory(pool: Pool): Promise<void> {
   await seedHistoricalVisits(pool, residents)
   await seedHistoricalParcels(pool, residents)
 
+  await pool.query(`INSERT INTO schema_migrations (id) VALUES ($1) ON CONFLICT (id) DO NOTHING`, [
+    DEMO_HISTORY_MIGRATION,
+  ])
   console.log('[db] Seed histórico demo listo')
 }

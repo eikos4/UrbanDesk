@@ -1,6 +1,8 @@
 import bcrypt from 'bcryptjs'
 import { PLAN_CONFIG, MODULE_CATALOG } from '../config/plans.js'
 import { pool } from '../config/db.js'
+import { getBuildingDashboardStats } from './dashboardService.js'
+import { countOpenTickets } from './maintenanceService.js'
 import type {
   BuildingInput,
   BuildingPlan,
@@ -91,6 +93,45 @@ export async function getPlatformBuildingById(id: string) {
   const row = rows[0]
   if (!row) return null
   return mapBuilding(row)
+}
+
+export async function getPlatformBuildingMetrics(id: string) {
+  const building = await getPlatformBuildingById(id)
+  if (!building) return null
+
+  const [dashboard, openTickets, visitsToday, pendingCharges, openComplaints] = await Promise.all([
+    getBuildingDashboardStats(id),
+    countOpenTickets(id).catch(() => 0),
+    pool.query<{ count: string }>(
+      `SELECT COUNT(*)::text AS count FROM visit_requests
+       WHERE building_id = $1 AND expected_at::date = CURRENT_DATE`,
+      [id]
+    ),
+    pool.query<{ count: string }>(
+      `SELECT COUNT(*)::text AS count FROM expense_charges ec
+       JOIN expense_periods ep ON ep.id = ec.period_id
+       WHERE ep.building_id = $1 AND ec.status IN ('pending', 'overdue')`,
+      [id]
+    ),
+    pool.query<{ count: string }>(
+      `SELECT COUNT(*)::text AS count FROM maintenance_tickets
+       WHERE building_id = $1 AND ticket_kind = 'complaint'
+         AND status NOT IN ('resolved', 'closed', 'cancelled')`,
+      [id]
+    ),
+  ])
+
+  return {
+    building,
+    residents: dashboard.residents,
+    units: dashboard.units,
+    openTickets,
+    visitsToday: Number(visitsToday.rows[0]?.count ?? 0),
+    pendingCharges: Number(pendingCharges.rows[0]?.count ?? 0),
+    openComplaints: Number(openComplaints.rows[0]?.count ?? 0),
+    marketplaceItems: dashboard.marketplaceItems,
+    automationDevices: dashboard.automationDevices,
+  }
 }
 
 export async function createPlatformBuilding(input: CreateBuildingInput) {

@@ -7,6 +7,7 @@ import type {
   PlatformActivity,
   PlatformPlansResponse,
   PlatformStats,
+  PlatformBuildingMetrics,
   PlatformUser,
 } from '../types/platform'
 import type {
@@ -50,6 +51,7 @@ import type {
   SecurityStats,
   VisitFormData,
   VisitRequest,
+  PublicVisitPass,
 } from '../types/security'
 import type { Resident, ResidentFormData, ResidentsStats, Unit } from '../types/residents'
 import type {
@@ -248,6 +250,7 @@ export const api = {
     buildings: {
       list: () => fetchJson<Building[]>('/platform/buildings'),
       get: (id: string) => fetchJson<Building>(`/platform/buildings/${id}`),
+      metrics: (id: string) => fetchJson<PlatformBuildingMetrics>(`/platform/buildings/${id}/metrics`),
       create: (data: BuildingFormData) =>
         fetchJson<Building>('/platform/buildings', {
           method: 'POST',
@@ -397,7 +400,16 @@ export const api = {
           method: 'PATCH',
           body: JSON.stringify(data),
         }),
+      byToken: (token: string) =>
+        fetchJson<VisitRequest>(`/security/visits/by-token/${encodeURIComponent(token)}`),
+      publicPass: (token: string) =>
+        fetchJson<PublicVisitPass>(`/security/visits/public-pass/${encodeURIComponent(token)}`),
+      checkInByToken: (token: string) =>
+        fetchJson<VisitRequest>(`/security/visits/by-token/${encodeURIComponent(token)}/check-in`, {
+          method: 'POST',
+        }),
     },
+    audit: (limit = 80) => fetchJson<SecurityLog[]>(`/security/audit?limit=${limit}`),
     access: {
       list: () => fetchJson<AccessPass[]>('/security/access'),
       create: (data: AccessPassFormData) =>

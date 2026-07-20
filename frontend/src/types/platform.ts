@@ -26,6 +26,18 @@ export interface Building {
   createdAt: string
 }
 
+export interface PlatformBuildingMetrics {
+  building: Building
+  residents: number
+  units: number
+  openTickets: number
+  visitsToday: number
+  pendingCharges: number
+  openComplaints: number
+  marketplaceItems: number
+  automationDevices: number
+}
+
 export interface PlatformActivity {
   id: string
   type: 'building' | 'user' | 'alert' | 'payment'

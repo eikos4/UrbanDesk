@@ -27,6 +27,7 @@ import { Link } from 'react-router-dom'
 import { ModuleCard } from '../ModuleCard'
 import { ParcelFormModal } from '../reception/ParcelFormModal'
 import { VisitFormModal } from '../security/VisitFormModal'
+import { ReceptionVisitScan } from '../security/ReceptionVisitScan'
 import { useAuth } from '../../context/AuthContext'
 import { api } from '../../lib/api'
 import type { DashboardStats, ModuleInfo } from '../../types'
@@ -230,6 +231,7 @@ export function ReceptionDeskDashboard() {
 
   return (
     <div className="space-y-6">
+      {(isReception || isAdmin) && <ReceptionVisitScan onCheckedIn={load} />}
       {/* Edificio conectado */}
       <div className="glass-panel p-5 border-domo-cobalt/25 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-48 h-48 bg-domo-cobalt/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />

@@ -13,7 +13,7 @@ const routeMeta: Record<string, { title: string; subtitle: string }> = {
   },
   '/app/platform/edificios': {
     title: 'Edificios',
-    subtitle: 'Gestión multi-comunidad: planes, módulos y estado',
+    subtitle: 'Explora comunidades en tarjetas con imagen · carrusel de 2 en pantalla',
   },
   '/app/platform/usuarios': {
     title: 'Usuarios',

@@ -71,7 +71,10 @@ router.get('/expenses/:periodId/charges', async (req, res, next) => {
 
 router.patch('/charges/:id/pay', async (req, res, next) => {
   try {
-    const charge = await markChargePaid(req.auth!.buildingId!, req.params.id)
+    const charge = await markChargePaid(req.auth!.buildingId!, req.params.id, {
+      userId: req.auth!.userId,
+      name: req.auth!.name,
+    })
     if (!charge) {
       res.status(404).json({ error: 'Cargo no encontrado' })
       return

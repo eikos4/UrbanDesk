@@ -26,10 +26,13 @@ import { Vendors } from './pages/Vendors'
 import { Complaints } from './pages/Complaints'
 import { Utilities } from './pages/Utilities'
 import { Settings } from './pages/Settings'
+import { RegisterVisitPage } from './pages/resident/RegisterVisitPage'
 import { ResidentDocuments } from './pages/resident/ResidentDocuments'
 import { ResidentPayments } from './pages/resident/ResidentPayments'
 import { ResidentReservations } from './pages/resident/ResidentReservations'
 import { UrbanDesk360 } from './pages/UrbanDesk360'
+import { ReceptionScanPage } from './pages/ReceptionScan'
+import { ReceptionScanEntry, VisitPassPublicPage } from './pages/VisitPassPublic'
 export default function App() {
   return (
     <ThemeProvider>
@@ -39,6 +42,10 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/comercial" element={<Commercial />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/pase" element={<VisitPassPublicPage />} />
+            <Route path="/app/reception-scan" element={<ReceptionScanEntry />}>
+              <Route index element={<ReceptionScanPage />} />
+            </Route>
 
             <Route
               path="/app"
@@ -135,6 +142,14 @@ export default function App() {
                 <Route path="automatizacion" element={<Automation />} />
                 <Route path="comunidad" element={<Community />} />
                 <Route path="configuracion" element={<Settings />} />
+                <Route
+                  path="nueva-visita"
+                  element={
+                    <ProtectedRoute allowedRoles={['resident']}>
+                      <RegisterVisitPage />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route
                   path="mis-pagos"
                   element={

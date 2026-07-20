@@ -3,6 +3,8 @@ import {
   Building2,
   CalendarDays,
   Droplets,
+  FileDown,
+  FileSpreadsheet,
   Gauge,
   Hammer,
   MessageSquareWarning,
@@ -17,7 +19,10 @@ import {
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { StatCard } from '../components/StatCard'
+import { AuditTrailPanel } from '../components/audit/AuditTrailPanel'
 import { api } from '../lib/api'
+import { downloadBuildingReportPdf } from '../lib/buildingReport/downloadBuildingReport'
+import { downloadCommitteeCsv } from '../lib/urbandesk360/exportCommitteeReport'
 import type { DashboardStats } from '../types'
 import type { AdministrationStats, ExpenseCharge, ExpensePeriod } from '../types/administration'
 import type { ComplaintStats } from '../types/complaints'
@@ -114,6 +119,7 @@ export function UrbanDesk360() {
   const [maintenanceStats, setMaintenanceStats] = useState<MaintenanceStats | null>(null)
   const [complaintStats, setComplaintStats] = useState<ComplaintStats | null>(null)
   const [utilities, setUtilities] = useState<UtilitiesDashboard | null>(null)
+  const [exportBusy, setExportBusy] = useState(false)
   const [loading, setLoading] = useState(true)
 
   const load = useCallback(() => {
@@ -217,6 +223,32 @@ export function UrbanDesk360() {
     return { estimatedOpenCost, slaRiskCost }
   }, [maintenanceStats])
 
+  const exportPdf = async () => {
+    setExportBusy(true)
+    try {
+      await downloadBuildingReportPdf()
+    } catch {
+      alert('No se pudo generar el PDF')
+    } finally {
+      setExportBusy(false)
+    }
+  }
+
+  const exportCsv = () => {
+    downloadCommitteeCsv({
+      generatedAt: new Date().toISOString(),
+      dashboardStats,
+      administrationStats,
+      expensePeriods,
+      periodCharges,
+      securityStats,
+      maintenanceStats,
+      complaintStats,
+      utilities,
+      financialRows: financialKpis.monthRows,
+    })
+  }
+
   if (loading && !dashboardStats) {
     return (
       <div className="glass-panel p-12 text-center text-secondary animate-pulse">
@@ -238,14 +270,33 @@ export function UrbanDesk360() {
               Estado consolidado del edificio y su operación, actualizado cada 60 segundos.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={load}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-domo-cobalt/30 text-domo-cobalt text-sm font-semibold hover:bg-domo-cobalt/10"
-          >
-            <Gauge className="w-4 h-4" />
-            Actualizar KPIs
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={exportPdf}
+              disabled={exportBusy}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-domo-cobalt text-white text-sm font-semibold hover:opacity-95 disabled:opacity-60"
+            >
+              <FileDown className="w-4 h-4" />
+              PDF comité
+            </button>
+            <button
+              type="button"
+              onClick={exportCsv}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-domo-cobalt/30 text-domo-cobalt text-sm font-semibold hover:bg-domo-cobalt/10"
+            >
+              <FileSpreadsheet className="w-4 h-4" />
+              Excel (CSV)
+            </button>
+            <button
+              type="button"
+              onClick={load}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-domo-cobalt/30 text-domo-cobalt text-sm font-semibold hover:bg-domo-cobalt/10"
+            >
+              <Gauge className="w-4 h-4" />
+              Actualizar KPIs
+            </button>
+          </div>
         </div>
       </section>
 
@@ -376,6 +427,8 @@ export function UrbanDesk360() {
           <StatCard label="Cobertura IoT medidores" value={`${iotCoveragePct}%`} icon={Gauge} />
         </div>
       </section>
+
+      <AuditTrailPanel title="Auditoría para comité" limit={50} />
     </div>
   )
 }

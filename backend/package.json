@@ -5,9 +5,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
+    "dev:api": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
     "db:init": "tsx src/db/runInit.ts",
+    "db:fix-demo-emails": "tsx scripts/fix-demo-emails.ts",
     "db:setup-local": "tsx scripts/setup-local-db.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

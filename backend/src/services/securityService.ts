@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto'
 import { pool } from '../config/db.js'
 import {
   handleVisitParkingCheckIn,
@@ -9,6 +10,7 @@ import type {
   CreateAccessPassInput,
   CreateLogInput,
   CreateVisitInput,
+  PublicVisitPass,
   SecurityLog,
   SecurityStats,
   UpdateAccessPassInput,
@@ -33,6 +35,18 @@ async function appendLog(
      VALUES ($1, $2, $3, $4, $5, $6, $7)`,
     [nextId('log'), buildingId, eventType, message, actorUserId, actorName, visitId ?? null]
   )
+}
+
+/** Registro de auditoría reutilizable (pagos, visitas, etc.) */
+export async function writeSecurityLog(
+  buildingId: string,
+  eventType: string,
+  message: string,
+  actorUserId: string | null,
+  actorName: string,
+  visitId?: string | null
+): Promise<void> {
+  await appendLog(buildingId, eventType, message, actorUserId, actorName, visitId)
 }
 
 function visitScopeFilter(scope: AuthScope, alias = 'v'): string {
@@ -83,7 +97,8 @@ const visitSelect = `
          COALESCE(v.vehicle_plate, '') AS "vehiclePlate", v.expected_at::text AS "expectedAt",
          v.status, v.checked_in_at::text AS "checkedInAt", v.checked_out_at::text AS "checkedOutAt",
          COALESCE(v.notes, '') AS notes, v.host_resident_id::text AS "hostResidentId",
-         u.name AS "hostName", un.number AS "unitNumber", v.created_at::text AS "createdAt"
+         u.name AS "hostName", un.number AS "unitNumber", v.created_at::text AS "createdAt",
+         v.qr_token AS "qrToken", v.qr_expires_at::text AS "qrExpiresAt"
   FROM visit_requests v
   LEFT JOIN users u ON u.id = v.host_resident_id
   LEFT JOIN units un ON un.id = v.unit_id
@@ -124,9 +139,13 @@ export async function createVisit(scope: AuthScope, input: CreateVisitInput): Pr
   }
 
   const id = nextId('vis')
+  const qrToken = randomBytes(16).toString('hex')
+  const qrExpires = new Date(input.expectedAt)
+  qrExpires.setHours(qrExpires.getHours() + 24)
+
   await pool.query(
-    `INSERT INTO visit_requests (id, building_id, host_resident_id, unit_id, visitor_name, document_id, vehicle_plate, expected_at, notes)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8::timestamptz, $9)`,
+    `INSERT INTO visit_requests (id, building_id, host_resident_id, unit_id, visitor_name, document_id, vehicle_plate, expected_at, notes, qr_token, qr_expires_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8::timestamptz, $9, $10, $11::timestamptz)`,
     [
       id,
       scope.buildingId,
@@ -137,6 +156,8 @@ export async function createVisit(scope: AuthScope, input: CreateVisitInput): Pr
       input.vehiclePlate ?? '',
       input.expectedAt,
       input.notes ?? '',
+      qrToken,
+      qrExpires.toISOString(),
     ]
   )
 
@@ -157,6 +178,80 @@ export async function createVisit(scope: AuthScope, input: CreateVisitInput): Pr
 
   const list = await listVisits(scope)
   return list.find((v) => v.id === id)!
+}
+
+export async function getVisitByQrToken(
+  scope: AuthScope,
+  token: string
+): Promise<VisitRequest | null> {
+  if (scope.role !== 'building' && scope.role !== 'reception') {
+    throw new Error('Solo recepción o administración pueden consultar pases QR')
+  }
+  const normalized = token.trim().toLowerCase()
+  const { rows } = await pool.query(
+    `${visitSelect} WHERE v.building_id = $1 AND LOWER(v.qr_token) = $2 LIMIT 1`,
+    [scope.buildingId, normalized]
+  )
+  return rows[0] ?? null
+}
+
+export async function getPublicVisitPassByToken(token: string): Promise<PublicVisitPass | null> {
+  const normalized = token.trim().toLowerCase()
+  if (!normalized) return null
+  const { rows } = await pool.query<{
+    visitorName: string
+    expectedAt: string
+    status: PublicVisitPass['status']
+    unitNumber: string | null
+    buildingName: string
+    qrExpiresAt: string | null
+  }>(
+    `SELECT v.visitor_name AS "visitorName", v.expected_at::text AS "expectedAt", v.status,
+            un.number AS "unitNumber", b.name AS "buildingName", v.qr_expires_at::text AS "qrExpiresAt"
+     FROM visit_requests v
+     JOIN buildings b ON b.id = v.building_id
+     LEFT JOIN units un ON un.id = v.unit_id
+     WHERE LOWER(v.qr_token) = $1
+     LIMIT 1`,
+    [normalized]
+  )
+  const row = rows[0]
+  if (!row) return null
+  const expired = row.qrExpiresAt ? new Date(row.qrExpiresAt) < new Date() : false
+  return { ...row, expired }
+}
+
+export async function checkInVisitByQrToken(
+  scope: AuthScope,
+  token: string
+): Promise<VisitRequest | null> {
+  const visit = await getVisitByQrToken(scope, token)
+  if (!visit) return null
+  if (visit.qrExpiresAt && new Date(visit.qrExpiresAt) < new Date()) {
+    throw new Error('El código QR de visita expiró')
+  }
+  if (visit.status === 'checked_in') return visit
+  if (visit.status !== 'expected') {
+    throw new Error('Esta visita ya no admite ingreso por QR')
+  }
+  return updateVisit(scope, visit.id, { status: 'checked_in' })
+}
+
+export async function listAuditTrail(scope: AuthScope, limit = 80): Promise<SecurityLog[]> {
+  if (scope.role !== 'building' && scope.role !== 'reception') {
+    throw new Error('Sin permiso para ver auditoría')
+  }
+  const { rows } = await pool.query(
+    `SELECT id, event_type AS "eventType", message, COALESCE(actor_name, '') AS "actorName",
+            visit_id AS "visitId", created_at::text AS "createdAt"
+     FROM security_logs
+     WHERE building_id = $1
+       AND event_type IN ('visit', 'access', 'payment', 'expense', 'administration', 'incident')
+     ORDER BY created_at DESC
+     LIMIT $2`,
+    [scope.buildingId, limit]
+  )
+  return rows
 }
 
 export async function updateVisit(

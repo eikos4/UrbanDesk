@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   Building2,
   ConciergeBell,
+  Download,
   Eye,
   EyeOff,
   Globe2,
@@ -16,7 +17,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { LoginVisual } from '../components/login/LoginVisual'
 import '../components/login/Login.css'
 import { Logo } from '../components/Logo'
+import { PwaInstallModal } from '../components/PwaInstallModal'
 import { demoAccounts, useAuth } from '../context/AuthContext'
+import { detectPwaPlatform, isPwaStandalone } from '../hooks/usePwaInstall'
 import { usePublicLightTheme } from '../hooks/usePublicLightTheme'
 import { getHomeRouteForRole, type UserRole } from '../types/auth'
 
@@ -54,6 +57,8 @@ const roleConfig: Record<
   },
 }
 
+const LOGIN_PWA_DISMISS_KEY = 'urbandesk-pwa-login-dismiss'
+
 export function Login() {
   usePublicLightTheme()
 
@@ -63,6 +68,7 @@ export function Login() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [pwaModalOpen, setPwaModalOpen] = useState(false)
 
   const { login, isAuthenticated, user, loading: authLoading } = useAuth()
   const navigate = useNavigate()
@@ -75,6 +81,21 @@ export function Login() {
       navigate(fromState ?? getHomeRouteForRole(user.role), { replace: true })
     }
   }, [authLoading, isAuthenticated, user, fromState, navigate])
+
+  useEffect(() => {
+    if (isPwaStandalone()) return
+    if (sessionStorage.getItem(LOGIN_PWA_DISMISS_KEY)) return
+    const platform = detectPwaPlatform()
+    if (platform === 'android' || platform === 'ios' || platform === 'windows') {
+      const timer = window.setTimeout(() => setPwaModalOpen(true), 900)
+      return () => window.clearTimeout(timer)
+    }
+  }, [])
+
+  const closePwaModal = () => {
+    sessionStorage.setItem(LOGIN_PWA_DISMISS_KEY, '1')
+    setPwaModalOpen(false)
+  }
 
   const handleRoleChange = (newRole: UserRole) => {
     setRole(newRole)
@@ -104,6 +125,7 @@ export function Login() {
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-domo-softwhite overflow-hidden">
+      <PwaInstallModal open={pwaModalOpen} onClose={closePwaModal} />
       {/* Panel visual futurista */}
       <div className="relative hidden lg:block lg:w-[50%] xl:w-[52%] min-h-screen">
         <LoginVisual />
@@ -313,6 +335,17 @@ export function Login() {
                 >
                   Usar cuenta demo →
                 </button>
+
+                {!isPwaStandalone() && (
+                  <button
+                    type="button"
+                    onClick={() => setPwaModalOpen(true)}
+                    className="w-full mt-3 py-3 rounded-xl border-2 border-domo-cobalt/25 bg-domo-cobalt/[0.04] text-sm font-semibold text-domo-cobalt hover:bg-domo-cobalt/10 transition-colors inline-flex items-center justify-center gap-2"
+                  >
+                    <Download className="w-4 h-4" />
+                    Instalar app (Android / iPhone / Windows)
+                  </button>
+                )}
               </div>
             </div>
 

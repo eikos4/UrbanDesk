@@ -25,7 +25,6 @@ import {
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ModuleCard } from '../ModuleCard'
-import { VisitFormModal } from '../security/VisitFormModal'
 import { useAuth } from '../../context/AuthContext'
 import { api } from '../../lib/api'
 import type { ModuleInfo } from '../../types'
@@ -110,7 +109,6 @@ export function ResidentHomeDashboard() {
   const [home, setHome] = useState<ResidentHomePayload | null>(null)
   const [modules, setModules] = useState<ModuleInfo[]>([])
   const [loading, setLoading] = useState(true)
-  const [visitModalOpen, setVisitModalOpen] = useState(false)
   const [reserveModalOpen, setReserveModalOpen] = useState(false)
   const [payBusy, setPayBusy] = useState(false)
 
@@ -185,14 +183,13 @@ export function ResidentHomeDashboard() {
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => setVisitModalOpen(true)}
+          <Link
+            to="/app/nueva-visita"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-domo-cobalt text-white text-sm font-semibold hover:opacity-90 shrink-0"
           >
             <Plus className="w-4 h-4" />
             Registrar visita
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -433,9 +430,9 @@ export function ResidentHomeDashboard() {
             {(home?.visits ?? []).length === 0 ? (
               <p className="text-sm text-secondary py-6 text-center">
                 No tienes visitas programadas.{' '}
-                <button type="button" onClick={() => setVisitModalOpen(true)} className="text-domo-cobalt font-semibold">
+                <Link to="/app/nueva-visita" className="text-domo-cobalt font-semibold">
                   Registrar una
-                </button>
+                </Link>
               </p>
             ) : (
               home?.visits.map((v) => (
@@ -559,13 +556,6 @@ export function ResidentHomeDashboard() {
         </div>
       </section>
 
-      <VisitFormModal
-        open={visitModalOpen}
-        isAdmin={false}
-        residents={[]}
-        onClose={() => setVisitModalOpen(false)}
-        onSaved={load}
-      />
       <ResidentReservationModal
         open={reserveModalOpen}
         onClose={() => setReserveModalOpen(false)}

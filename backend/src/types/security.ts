@@ -9,6 +9,16 @@ export interface SecurityStats {
   logsToday: number
 }
 
+export interface PublicVisitPass {
+  visitorName: string
+  expectedAt: string
+  status: VisitStatus
+  unitNumber: string | null
+  buildingName: string
+  qrExpiresAt: string | null
+  expired: boolean
+}
+
 export interface VisitRequest {
   id: string
   visitorName: string
@@ -23,6 +33,8 @@ export interface VisitRequest {
   hostName: string | null
   unitNumber: string | null
   createdAt: string
+  qrToken: string | null
+  qrExpiresAt: string | null
 }
 
 export interface CreateVisitInput {

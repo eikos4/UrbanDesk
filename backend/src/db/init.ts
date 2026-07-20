@@ -13,6 +13,7 @@ import { seedParking } from './seedParking.js'
 import { seedMaintenance } from './seedMaintenance.js'
 import { seedComplaints } from './seedComplaints.js'
 import { seedDemoHistory } from './seedDemoHistory.js'
+import { migrateDemoEmails } from './migrateDemoEmails.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -200,7 +201,18 @@ export async function initDatabase(): Promise<boolean> {
       console.log('[db] Migración sprint16_utilities aplicada')
     }
 
+    const sprint17 = await client.query(
+      `SELECT 1 FROM schema_migrations WHERE id = 'sprint17_visit_qr'`
+    )
+    if (sprint17.rowCount === 0) {
+      const sql = readFileSync(join(__dirname, 'migrations', 'sprint17_visit_qr.sql'), 'utf-8')
+      await client.query(sql)
+      await client.query(`INSERT INTO schema_migrations (id) VALUES ('sprint17_visit_qr')`)
+      console.log('[db] Migración sprint17_visit_qr aplicada')
+    }
+
     client.release()
+    await migrateDemoEmails(pool)
     await runSeed(pool)
     await seedReceptionUser(pool)
     await seedAdministration(pool)

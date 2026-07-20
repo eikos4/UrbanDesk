@@ -50,7 +50,10 @@ export async function payMyCharge(
   )
   if (!check.rowCount) throw new Error('Cargo no encontrado o ya pagado')
 
-  const updated = await markChargePaid(scope.buildingId, chargeId)
+  const updated = await markChargePaid(scope.buildingId, chargeId, {
+    userId: scope.userId,
+    name: scope.name,
+  })
   if (!updated) return null
 
   const list = await listMyCharges(scope)

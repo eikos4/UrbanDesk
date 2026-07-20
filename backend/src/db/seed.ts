@@ -92,7 +92,7 @@ export async function runSeed(pool: Pool): Promise<void> {
   await pool.query(
     `INSERT INTO users (email, password_hash, name, role, building_id, unit_id) VALUES
      ($1, $2, 'Admin DomoDesk', 'platform', NULL, NULL)`,
-    ['super@domodesk.cl', passwordHash]
+    ['super@URBANDESK.cl', passwordHash]
   )
 
   await pool.query(
@@ -127,7 +127,7 @@ export async function runSeed(pool: Pool): Promise<void> {
   }
 
   console.log('[db] Seed completado')
-  console.log('  super@domodesk.cl / demo123 (platform)')
+  console.log('  super@URBANDESK.cl / demo123 (platform)')
   console.log('  admin@edificio.cl / demo123 (building)')
   console.log('  recepcion@edificio.cl / demo123 (reception)')
   console.log('  residente@domo.cl / demo123 (resident)')

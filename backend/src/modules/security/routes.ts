@@ -1,11 +1,15 @@
 import { Router } from 'express'
 import { authenticate, requireBuilding, requireRoles } from '../../middleware/auth.js'
 import {
+  checkInVisitByQrToken,
   createAccessPass,
   createSecurityLog,
   createVisit,
   getSecurityStats,
+  getPublicVisitPassByToken,
+  getVisitByQrToken,
   listAccessPasses,
+  listAuditTrail,
   listSecurityLogs,
   listVisits,
   toAuthScope,
@@ -21,6 +25,19 @@ import type {
 } from '../../types/security.js'
 
 const router = Router()
+
+router.get('/visits/public-pass/:token', async (req, res, next) => {
+  try {
+    const visit = await getPublicVisitPassByToken(req.params.token)
+    if (!visit) {
+      res.status(404).json({ error: 'Pase no encontrado o enlace inválido' })
+      return
+    }
+    res.json(visit)
+  } catch (err) {
+    next(err)
+  }
+})
 
 router.use(authenticate, requireRoles('building', 'reception', 'resident'), requireBuilding)
 
@@ -78,6 +95,44 @@ router.patch('/visits/:id', async (req, res, next) => {
     res.json(visit)
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Error al actualizar'
+    res.status(400).json({ error: message })
+  }
+})
+
+router.get('/visits/by-token/:token', async (req, res, next) => {
+  try {
+    const visit = await getVisitByQrToken(scopeFromReq(req), req.params.token)
+    if (!visit) {
+      res.status(404).json({ error: 'Visita no encontrada para este código' })
+      return
+    }
+    res.json(visit)
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Error al buscar'
+    res.status(400).json({ error: message })
+  }
+})
+
+router.post('/visits/by-token/:token/check-in', async (req, res, next) => {
+  try {
+    const visit = await checkInVisitByQrToken(scopeFromReq(req), req.params.token)
+    if (!visit) {
+      res.status(404).json({ error: 'Visita no encontrada para este código' })
+      return
+    }
+    res.json(visit)
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Error al registrar ingreso'
+    res.status(400).json({ error: message })
+  }
+})
+
+router.get('/audit', async (req, res, next) => {
+  try {
+    const limit = req.query.limit ? Number(req.query.limit) : 80
+    res.json(await listAuditTrail(scopeFromReq(req), limit))
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Error al cargar auditoría'
     res.status(400).json({ error: message })
   }
 })

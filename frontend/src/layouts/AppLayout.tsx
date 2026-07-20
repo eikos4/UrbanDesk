@@ -4,7 +4,10 @@ import { LogOut, X } from 'lucide-react'
 import { Header } from '../components/Header'
 import { Sidebar } from '../components/Sidebar'
 import { getNavForRole } from '../config/navigation'
+import { PwaInstallHint } from '../components/PwaInstallHint'
 import { useAuth } from '../context/AuthContext'
+import { useResidentPwaShell } from '../hooks/useResidentPwaShell'
+import { useResidentWebPush } from '../hooks/useResidentWebPush'
 
 const buildingHomeMeta = {
   title: 'Dashboard',
@@ -61,12 +64,22 @@ const routeMeta: Record<string, { title: string; subtitle: string }> = {
   '/app/mis-pagos': { title: 'Mis pagos', subtitle: 'Gastos comunes de tu unidad' },
   '/app/mis-reservas': { title: 'Mis reservas', subtitle: 'Espacios comunes del edificio' },
   '/app/documentos': { title: 'Documentos', subtitle: 'Reglamentos y actas oficiales' },
+  '/app/reception-scan': {
+    title: 'Pase de visita',
+    subtitle: 'Validar QR o código enviado por el residente',
+  },
+  '/app/nueva-visita': {
+    title: 'Registrar visita',
+    subtitle: 'Enlace temporal para tu visitante',
+  },
 }
 
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { pathname } = useLocation()
   const { user, logout } = useAuth()
+  useResidentPwaShell()
+  useResidentWebPush()
 
   if (user?.role === 'platform') {
     return <Navigate to="/app/platform" replace />
@@ -81,6 +94,7 @@ export function AppLayout() {
         : buildingHomeMeta
   const meta =
     pathname === '/app' ? homeMeta : routeMeta[pathname] ?? homeMeta
+  const fullBleed = pathname === '/app/nueva-visita'
   const mobileNav = user ? getNavForRole(user.role) : []
 
   const handleLogout = () => {
@@ -128,12 +142,15 @@ export function AppLayout() {
           </aside>
         </div>
       )}
-      <main className="flex-1 flex flex-col min-w-0 p-4 lg:p-6 lg:pl-2">
-        <Header title={meta.title} subtitle={meta.subtitle} onMenuClick={() => setMobileOpen(true)} />
-        <div className="flex-1 animate-fade-in">
+      <main className={`flex-1 flex flex-col min-w-0 ${fullBleed ? 'p-0' : 'p-4 lg:p-6 lg:pl-2'}`}>
+        {!fullBleed && (
+          <Header title={meta.title} subtitle={meta.subtitle} onMenuClick={() => setMobileOpen(true)} />
+        )}
+        <div className={fullBleed ? 'flex-1 flex flex-col min-h-0' : 'flex-1 animate-fade-in'}>
           <Outlet />
         </div>
       </main>
+      <PwaInstallHint />
     </div>
   )
 }

@@ -121,19 +121,31 @@ export async function createExpensePeriod(
 
 export async function markChargePaid(
   buildingId: string,
-  chargeId: string
+  chargeId: string,
+  actor?: { userId: string; name: string }
 ): Promise<ExpenseCharge | null> {
   const { rows } = await pool.query(
     `UPDATE expense_charges ec SET status = 'paid', paid_at = NOW()
      FROM expense_periods ep
      WHERE ec.id = $1 AND ec.period_id = ep.id AND ep.building_id = $2
      RETURNING ec.id, ec.period_id AS "periodId", ec.unit_id AS "unitId",
-               ec.amount, ec.status, ec.paid_at::text AS "paidAt"`,
+               ec.amount, ec.status, ec.paid_at::text AS "paidAt", ep.label AS "periodLabel"`,
     [chargeId, buildingId]
   )
   if (!rows[0]) return null
   const unit = await pool.query(`SELECT number FROM units WHERE id = $1`, [rows[0].unitId])
-  return { ...rows[0], unitNumber: unit.rows[0]?.number ?? '' }
+  const unitNumber = unit.rows[0]?.number ?? ''
+  if (actor) {
+    const { writeSecurityLog } = await import('./securityService.js')
+    await writeSecurityLog(
+      buildingId,
+      'payment',
+      `Cargo marcado pagado: ${rows[0].periodLabel ?? 'periodo'} · Depto ${unitNumber} · ${rows[0].amount}`,
+      actor.userId,
+      actor.name
+    )
+  }
+  return { ...rows[0], unitNumber }
 }
 
 export async function listAmenities(buildingId: string): Promise<Amenity[]> {

@@ -6,6 +6,7 @@ import {
   deletePlatformBuilding,
   getPlatformActivity,
   getPlatformBuildingById,
+  getPlatformBuildingMetrics,
   getPlatformBuildings,
   getPlatformPlans,
   getPlatformStats,
@@ -55,6 +56,19 @@ router.get('/buildings/:id', async (req, res, next) => {
       return
     }
     res.json(building)
+  } catch (err) {
+    next(err)
+  }
+})
+
+router.get('/buildings/:id/metrics', async (req, res, next) => {
+  try {
+    const metrics = await getPlatformBuildingMetrics(req.params.id)
+    if (!metrics) {
+      res.status(404).json({ error: 'Edificio no encontrado' })
+      return
+    }
+    res.json(metrics)
   } catch (err) {
     next(err)
   }

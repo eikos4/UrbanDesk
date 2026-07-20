@@ -1,0 +1,126 @@
+================================================================================
+  URBANDESK / DomoDESK — Guía rápida para levantar la demo y mostrar perfiles
+================================================================================
+
+REQUISITOS (primera vez en esta PC)
+-----------------------------------
+  • Node.js instalado
+  • PostgreSQL local en marcha
+  • Dependencias: en backend/ y frontend/ ejecutar  npm install
+
+  Base de datos (una sola vez):
+    cd backend
+    npm run db:setup-local    (ver SETUP-LOCAL.md si falta .env)
+    npm run db:init
+
+--------------------------------------------------------------------------------
+COMANDOS PARA LEVANTAR BACKEND Y FRONTEND
+--------------------------------------------------------------------------------
+
+  Opción A — Dos terminales (recomendado para demo)
+
+    Terminal 1 — API (puerto 3001):
+      cd backend
+      npm run dev
+
+    Terminal 2 — Web (puerto 5173):
+      cd frontend
+      npm run dev
+      (alias equivalente: npm run dev:web)
+
+  Opción B — Desde la raíz del repo
+
+      npm run dev:backend     → API
+      npm run dev:api         → API (alias)
+      npm run dev:frontend    → Web
+      npm run dev:web         → Web (alias)
+
+  Opción C — Abrir dos ventanas automáticamente (PowerShell en la raíz)
+
+      .\dev.ps1
+
+  En backend/ también puedes usar  npm run dev  o  npm run dev:api  (misma API).
+
+--------------------------------------------------------------------------------
+URLs
+--------------------------------------------------------------------------------
+
+  Aplicación (demo):     http://localhost:5173
+  Login:                 http://localhost:5173/login
+  Landing comercial:     http://localhost:5173/comercial
+  API (salud):           http://localhost:3001/api/health
+
+  El frontend envía /api/* al backend por proxy de Vite. Si el login falla con
+  error de red, comprueba que la Terminal 1 (backend) siga en  npm run dev .
+
+--------------------------------------------------------------------------------
+CÓMO ENTRAR CON CADA PERFIL (importante)
+--------------------------------------------------------------------------------
+
+  1. Abre http://localhost:5173/login
+  2. Arriba del formulario elige la pestaña del perfil:
+       Plataforma | Edificio | Recepción | Residente
+  3. El email debe coincidir con el perfil elegido (puedes usar "Rellenar demo").
+  4. Contraseña para todas las cuentas demo:  demo123
+  5. Pulsa Ingresar.
+
+  Cuentas demo (edificio demo: Torre Norte):
+
+    Perfil       | Email                    | Clave    | Tras login va a
+    -------------|--------------------------|----------|------------------
+    Plataforma   | super@URBANDESK.cl       | demo123  | /app/platform
+    Edificio     | admin@edificio.cl        | demo123  | /app
+    Recepción    | recepcion@edificio.cl    | demo123  | /app
+    Residente    | residente@domo.cl        | demo123  | /app
+
+  • Frontend en otro puerto (ej. 5174) → usa la URL que muestra Vite en la terminal
+  • "Credenciales incorrectas" en Plataforma → reinicia backend (aplica migración de email)
+      o entra con super@domodesk.cl; tras fix: super@URBANDESK.cl + pestaña Plataforma
+
+--------------------------------------------------------------------------------
+GUIÓN SUGERIDO DE DEMO POR PERFIL (~2–3 min c/u)
+--------------------------------------------------------------------------------
+
+  PLATAFORMA (super@URBANDESK.cl)
+    • Dashboard global: edificios, planes, actividad
+    • Edificios: listado Torre Norte y otros demo
+    • Usuarios / Módulos / Marketplace plataforma
+    • Configuración de cuenta plataforma
+
+  ADMIN EDIFICIO (admin@edificio.cl)
+    • Dashboard operativo
+    • UrbanDesk 360: KPIs ejecutivos  (/app/urbandesk-360)
+    • Residentes y unidades
+    • Administración: gastos comunes, cargos, reservas, documentos
+    • Reclamos, proveedores, mantenimiento, servicios (utilities)
+    • Seguridad, estacionamiento, marketplace, comunidad, configuración
+
+  RECEPCIÓN (recepcion@edificio.cl)
+    • Dashboard de conserjería (visitas, encargos, accesos)
+    • Reclamos, estacionamiento, servicios
+    • Seguridad / visitas y paquetería
+
+  RESIDENTE (residente@domo.cl)
+    • Mi hogar (dashboard residente)
+    • Mis pagos, mis reservas, documentos
+    • Mis reclamos, marketplace, comunidad, seguridad (visitas propias)
+
+--------------------------------------------------------------------------------
+CIERRE DE SESIÓN / CAMBIAR DE PERFIL
+--------------------------------------------------------------------------------
+
+  Menú de usuario → Cerrar sesión → volver a /login y elegir otra pestaña.
+
+--------------------------------------------------------------------------------
+PROBLEMAS FRECUENTES
+--------------------------------------------------------------------------------
+
+  • "Missing script dev:api"     → usa  npm run dev  o  npm run dev:api  en backend/
+  • Login / ECONNREFUSED       → levanta backend antes que el front
+  • "Este usuario no tiene acceso con el perfil seleccionado"
+                                 → el email no coincide con la pestaña elegida
+  • API sin base de datos      → backend: npm run db:init  y reinicia npm run dev
+
+================================================================================
+  Documentación: README.md, SETUP-LOCAL.md, DOCUMENTO-TECNICO-COMERCIAL-URBANDESK.md
+================================================================================

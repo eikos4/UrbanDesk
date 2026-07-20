@@ -1,6 +1,8 @@
-import { Building2, Pencil, Plus, Search, Trash2 } from 'lucide-react'
+import { LayoutGrid, Plus, Search, Table2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { BuildingCardsCarousel } from '../../components/platform/BuildingCardsCarousel'
 import { BuildingFormModal } from '../../components/platform/BuildingFormModal'
+import { BuildingMetricsDrawer } from '../../components/platform/BuildingMetricsDrawer'
 import { api } from '../../lib/api'
 import type {
   Building,
@@ -27,15 +29,19 @@ const planLabels: Record<string, string> = {
   enterprise: 'Enterprise',
 }
 
+type ViewMode = 'cards' | 'table'
+
 export function PlatformBuildings() {
   const [buildings, setBuildings] = useState<Building[]>([])
   const [plans, setPlans] = useState<PlanDefinition[]>([])
   const [modules, setModules] = useState<ModuleDefinition[]>([])
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<BuildingStatus | 'all'>('all')
+  const [viewMode, setViewMode] = useState<ViewMode>('cards')
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState<Building | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [metricsBuilding, setMetricsBuilding] = useState<Building | null>(null)
 
   const load = useCallback(() => {
     api.platform.buildings.list().then(setBuildings).catch(() => {})
@@ -111,106 +117,92 @@ export function PlatformBuildings() {
               {s === 'all' ? 'Todos' : statusLabels[s]}
             </button>
           ))}
-          <button type="button" onClick={openCreate} className="btn-primary text-sm px-4 py-2 gap-1.5 ml-auto sm:ml-2">
+          <div className="flex rounded-lg border border-domo-deepblue/10 overflow-hidden ml-auto sm:ml-0">
+            <button
+              type="button"
+              onClick={() => setViewMode('cards')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors ${
+                viewMode === 'cards'
+                  ? 'bg-domo-cobalt text-white'
+                  : 'bg-white text-domo-deepblue hover:bg-domo-cobalt/5'
+              }`}
+              aria-pressed={viewMode === 'cards'}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              Tarjetas
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('table')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors ${
+                viewMode === 'table'
+                  ? 'bg-domo-cobalt text-white'
+                  : 'bg-white text-domo-deepblue hover:bg-domo-cobalt/5'
+              }`}
+              aria-pressed={viewMode === 'table'}
+            >
+              <Table2 className="w-3.5 h-3.5" />
+              Tabla
+            </button>
+          </div>
+          <button type="button" onClick={openCreate} className="btn-primary text-sm px-4 py-2 gap-1.5">
             <Plus className="w-4 h-4" />
             Nuevo edificio
           </button>
         </div>
       </div>
 
-      <div className="glass-panel overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-domo-deepblue/10 bg-domo-softwhite/80">
-                <th className="text-left px-5 py-3 font-bold text-domo-deepblue">Edificio</th>
-                <th className="text-left px-5 py-3 font-bold text-domo-deepblue hidden md:table-cell">Ciudad</th>
-                <th className="text-left px-5 py-3 font-bold text-domo-deepblue hidden lg:table-cell">Unidades</th>
-                <th className="text-left px-5 py-3 font-bold text-domo-deepblue">Plan</th>
-                <th className="text-left px-5 py-3 font-bold text-domo-deepblue">Estado</th>
-                <th className="text-left px-5 py-3 font-bold text-domo-deepblue hidden xl:table-cell">Módulos</th>
-                <th className="px-5 py-3 text-right font-bold text-domo-deepblue">Acciones</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((b) => (
-                <tr
-                  key={b.id}
-                  className="border-b border-domo-deepblue/5 hover:bg-domo-cobalt/[0.03] transition-colors"
-                >
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-domo-cobalt/10 flex items-center justify-center shrink-0">
-                        <Building2 className="w-5 h-5 text-domo-cobalt" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-domo-deepblue">{b.name}</p>
-                        <p className="text-xs text-domo-deepblue/50">{b.adminEmail || '—'}</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-5 py-4 text-domo-deepblue/70 hidden md:table-cell">{b.city}</td>
-                  <td className="px-5 py-4 hidden lg:table-cell">
-                    <span className="text-domo-deepblue">{b.units}</span>
-                    <span className="text-domo-deepblue/40 text-xs ml-1">({b.residents} res.)</span>
-                  </td>
-                  <td className="px-5 py-4">
-                    <span className="font-medium text-domo-cobalt">{planLabels[b.plan] ?? b.plan}</span>
-                  </td>
-                  <td className="px-5 py-4">
-                    <span
-                      className={`inline-flex px-2 py-0.5 rounded-md text-xs font-bold border ${statusStyles[b.status]}`}
-                    >
-                      {statusLabels[b.status]}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4 hidden xl:table-cell">
-                    <div className="flex flex-wrap gap-1">
-                      {b.modules.slice(0, 3).map((m) => (
-                        <span
-                          key={m}
-                          className="text-[10px] px-1.5 py-0.5 rounded bg-domo-cobalt/10 text-domo-cobalt font-medium"
-                        >
-                          {m}
-                        </span>
-                      ))}
-                      {b.modules.length > 3 && (
-                        <span className="text-[10px] text-domo-deepblue/50">+{b.modules.length - 3}</span>
-                      )}
-                    </div>
-                  </td>
-                  <td className="px-5 py-4">
-                    <div className="flex justify-end gap-1">
-                      <button
-                        type="button"
-                        onClick={() => openEdit(b)}
-                        className="p-2 rounded-lg hover:bg-domo-cobalt/10 text-domo-cobalt"
-                        aria-label="Editar"
-                      >
-                        <Pencil className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(b)}
-                        disabled={deletingId === b.id}
-                        className="p-2 rounded-lg hover:bg-red-500/10 text-red-600 disabled:opacity-50"
-                        aria-label="Eliminar"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {filtered.length === 0 ? (
+        <div className="glass-panel py-16 text-center text-domo-deepblue/50">
+          {buildings.length === 0 ? 'No hay edificios. Crea el primero.' : 'Sin resultados para este filtro.'}
         </div>
-        {filtered.length === 0 && (
-          <p className="text-center py-12 text-domo-deepblue/50">
-            {buildings.length === 0 ? 'No hay edificios. Crea el primero.' : 'Sin resultados para este filtro.'}
-          </p>
-        )}
-      </div>
+      ) : viewMode === 'cards' ? (
+        <BuildingCardsCarousel
+          buildings={filtered}
+          planLabels={planLabels}
+          statusLabels={statusLabels}
+          statusStyles={statusStyles}
+          onEdit={openEdit}
+          onDelete={handleDelete}
+          onViewMetrics={setMetricsBuilding}
+          deletingId={deletingId}
+        />
+      ) : (
+        <div className="glass-panel overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-domo-deepblue/10 bg-domo-softwhite/80">
+                  <th className="text-left px-5 py-3 font-bold text-domo-deepblue">Edificio</th>
+                  <th className="text-left px-5 py-3 font-bold text-domo-deepblue">Ciudad</th>
+                  <th className="text-left px-5 py-3 font-bold text-domo-deepblue">Plan</th>
+                  <th className="text-left px-5 py-3 font-bold text-domo-deepblue">Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map((b) => (
+                  <tr
+                    key={b.id}
+                    className="border-b border-domo-deepblue/5 hover:bg-domo-cobalt/[0.03] cursor-pointer transition-colors"
+                    onClick={() => openEdit(b)}
+                  >
+                    <td className="px-5 py-4 font-semibold text-domo-deepblue">{b.name}</td>
+                    <td className="px-5 py-4 text-domo-deepblue/70">{b.city}</td>
+                    <td className="px-5 py-4 text-domo-cobalt font-medium">{planLabels[b.plan] ?? b.plan}</td>
+                    <td className="px-5 py-4">
+                      <span
+                        className={`inline-flex px-2 py-0.5 rounded-md text-xs font-bold border ${statusStyles[b.status]}`}
+                      >
+                        {statusLabels[b.status]}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       <BuildingFormModal
         open={modalOpen}
@@ -220,6 +212,8 @@ export function PlatformBuildings() {
         onClose={() => setModalOpen(false)}
         onSaved={load}
       />
+
+      <BuildingMetricsDrawer building={metricsBuilding} onClose={() => setMetricsBuilding(null)} />
     </div>
   )
 }
